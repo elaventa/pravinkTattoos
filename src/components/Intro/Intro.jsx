@@ -77,9 +77,9 @@ const Intro = ({ onDone }) => {
                 >
                     <motion.path
                         d={MARK}
-                        stroke="#f4f1eb"
+                        stroke="#1b1b1b"
                         strokeWidth="2"
-                        fill="#f4f1eb"
+                        fill="#1b1b1b"
                         initial={{ pathLength: 0, fillOpacity: 0 }}
                         animate={{ pathLength: 1, fillOpacity: 1 }}
                         transition={{
