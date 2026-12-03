@@ -1,66 +1,59 @@
 .reviews {
-    width: 70vw;
-    margin: 100px auto;
-    @media(max-width: 1350px){
-        width: 80vw;
+    background: $paper-deep;
+    border-top: 1px solid $hair;
+    border-bottom: 1px solid $hair;
+    @include section-pad;
+    .inner {
+        @include wrap;
     }
-    @media(max-width: 1150px){
-        width: 90vw;
-        margin: 40px auto;
-    }
-    .swiper {
-        margin: 50px auto;
-    }
-
-    .header {
+    .actions {
         display: flex;
-        position: relative;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-        font-size: 25px;
-
-        @media (max-width: 400px) {
-            text-align: center;
-            font-size: 14px;
-        }
-        @media (max-width: 700px) {
-           text-align: center;
-           font-size: 16px;
-        }
-        @media (max-width: 960px) {
+        gap: 10px;
+        flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+        .sectionHead.withActions {
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
         }
-        .actions {
-            position: absolute;
-            right: 0;
+    }
+    .swiper-slide {
+        height: auto;
+    }
+    .reviewWrapper {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        @include paper-card;
+        padding: 38px 34px 32px;
+        .quote {
+            font-family: $serif;
+            font-size: 72px;
+            line-height: 0.6;
+            height: 34px;
+            color: $ink;
+        }
+        .content {
+            font-family: $serif;
+            font-size: 17px;
+            line-height: 1.75;
+            color: $ink-soft;
+            margin: 14px 0 26px;
+        }
+        .person {
+            margin-top: auto;
             display: flex;
-            flex-direction: row;
-            gap: 20px;
-            @media (max-width: 960px) {
-                position: relative;
-            }
-
-            .icon {
-                cursor: pointer;
-                font-size: 40px;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            .dash {
+                width: 28px;
+                height: 1px;
+                background: $ink;
             }
         }
     }
-
-    .reviewWrapper{
-        padding-bottom: 50px;
-
-        .person{
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            font-size: 20px;
-            font-weight: bold;
-
-        }
-    }
-
-    
 }

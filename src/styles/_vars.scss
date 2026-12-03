@@ -1,0 +1,73 @@
+// Design system for the whole site – "poster style", taken from the studio's
+// Instagram posters: warm paper, ink-wash mountains & leaves, high-contrast
+// serif headlines, widely spaced small caps and a short black rule.
+
+$paper: #f4f1eb;
+$paper-deep: #ebe6dd;
+$white: #fffdf9;
+$ink: #1b1b1b;
+$ink-soft: #3b3a37;
+$muted: #6d6a64;
+$hair: rgba(27, 27, 27, 0.14);
+$hair-light: rgba(244, 241, 235, 0.18);
+
+$serif: "Playfair Display", Georgia, serif;
+$sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+$wrap: 1200px;
+
+@mixin wrap {
+    width: 84vw;
+    max-width: $wrap;
+    margin-left: auto;
+    margin-right: auto;
+    @media (max-width: 768px) {
+        width: 88vw;
+    }
+}
+
+@mixin section-pad {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    @media (max-width: 768px) {
+        padding-top: 76px;
+        padding-bottom: 76px;
+    }
+}
+
+// Card on warm paper: soft gradient, inner hairline frame (like the posters'
+// borders) and a faint ink-wash mountain in the corner.
+// $mountains: path to decor/mountains.png relative to the stylesheet entry file.
+@mixin paper-card($mountains: "../images/decor/mountains.png") {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #fcfaf6 0%, #f2ede4 100%);
+    border: 1px solid $hair;
+    box-shadow: 0 22px 44px -32px rgba(27, 27, 27, 0.45);
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(27, 27, 27, 0.08);
+        pointer-events: none;
+        z-index: 0;
+        transition: border-color 0.4s ease;
+    }
+    &::after {
+        content: "";
+        position: absolute;
+        right: -14px;
+        bottom: -10px;
+        width: 62%;
+        height: 60%;
+        background: url($mountains) no-repeat right bottom / contain;
+        opacity: 0.16;
+        pointer-events: none;
+        z-index: 0;
+        transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+}

@@ -1,132 +1,117 @@
 .showcase {
-    height: 90vh;
     position: relative;
+    height: calc(100vh - 84px);
+    min-height: 560px;
+    max-height: 900px;
+    background: $paper;
+    @media (max-width: 1000px) {
+        height: calc(100svh - 72px);
+    }
 
+    .swiper {
+        height: 100%;
+    }
 
+    // Arrows & dots: thin, square, poster-like
     .swiper-button-next,
     .swiper-button-prev {
-        color: #f9f3ec; // change to any color you want, e.g., white
+        width: 48px;
+        height: 48px;
+        color: $ink;
+        background: rgba(244, 241, 235, 0.9);
+        border: 1px solid $hair;
+        &::after {
+            font-size: 16px;
+        }
+        @media (max-width: 600px) {
+            display: none;
+        }
     }
-
+    .swiper-button-prev {
+        left: 24px;
+    }
+    .swiper-button-next {
+        right: 24px;
+    }
+    .swiper-pagination {
+        bottom: 22px !important;
+    }
     .swiper-pagination-bullet {
-        background-color: #f9f3ec; // default bullet color
-        opacity: 0.7; // optional for transparency
+        width: 28px;
+        height: 2px;
+        border-radius: 0;
+        background: $ink;
+        opacity: 0.25;
+        filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.6));
     }
-
     .swiper-pagination-bullet-active {
-        background-color: #000; // active bullet color
         opacity: 1;
     }
 
-    .bg {
-        height: 90vh;
-        width: 100%;
-        object-fit: cover;
-        
-        @media(max-width: 1300px){
-            object-position: 90%;
+    // ----- Photo slides from Sanity -----
+    .photoSlide {
+        position: relative;
+        height: 100%;
+        .bg {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            width: 100%;
         }
-        @media(max-width: 600px){
-            object-position: 80%;
-        }
-    }
-
-    .content {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        color: #fff;
-        width: 90%;
-        margin: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        background: rgba(0, 0, 0, 0.4);
-        padding: 40px;
-        border-radius: 8px;
-        @media(max-width: 768px){
-            padding: 30px;
-        }
-        @media(max-width: 480px){
-            padding: 20px;
-        }
-        .title {
-            font-size: 65px;
-            font-weight: 800;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
-            @media(max-width: 1300px){
-                font-size: 50px;
-            }
-            @media(max-width: 768px){
-                font-size: 32px;
-            }
-            @media(max-width: 480px){
-                font-size: 24px;
+        .shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(20, 20, 20, 0.82) 0%,
+                rgba(20, 20, 20, 0.45) 45%,
+                rgba(20, 20, 20, 0.05) 80%
+            );
+            @media (max-width: 768px) {
+                background: linear-gradient(
+                    0deg,
+                    rgba(20, 20, 20, 0.88) 0%,
+                    rgba(20, 20, 20, 0.5) 55%,
+                    rgba(20, 20, 20, 0.15) 100%
+                );
             }
         }
-
-        p {
-            font-size: 22px;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-            @media(max-width: 768px){
-                font-size: 16px;
+        .content {
+            position: absolute;
+            left: 8vw;
+            bottom: 14%;
+            max-width: 620px;
+            color: $paper;
+            z-index: 1;
+            @media (max-width: 768px) {
+                left: 7vw;
+                right: 7vw;
+                bottom: 70px;
             }
-            @media(max-width: 480px){
-                font-size: 14px;
+            .eyebrow {
+                color: #cfcac0;
             }
-        }
-
-        .actions {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 50px;
-            margin-top: 50px;
-
-            @media(max-width: 600px){
-                flex-direction: column;
-                gap: 20px;
+            .display {
+                color: $paper;
+                font-size: clamp(40px, 5.2vw, 76px);
+                margin-top: 16px;
             }
-
-            .hidden{
-                transition: opacity 0.5s ease-out;
+            .rule {
+                color: $paper;
             }
-            .solid {
-                background-color: #fff;
-                color: #0c0c0c;
-                
-                .hidden {
-                    opacity: 0;
-                    position: absolute;
-                }
-                &:hover {
-                    background-color: $bg-clr;
-                    .hidden {
-                        position: relative;
-                        opacity: 1;
-                    }
+            .lede {
+                color: #e6e1d8;
+                font-size: 17px;
+                @media (max-width: 600px) {
+                    font-size: 15px;
                 }
             }
-
-            .hollow {
-                background-color: transparent;
-                color: #fff;
-                border: 1px solid #fff;
-                .hidden {
-                    opacity: 0;
-                    position: absolute;
-                }
-                &:hover {
-                    background-color: #888781;
-                    border: 1px solid #888781;
-                    .hidden {
-                        position: relative;
-                        opacity: 1;
-                    }
-                }
+            .actions {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 28px;
+                margin-top: 32px;
             }
         }
     }

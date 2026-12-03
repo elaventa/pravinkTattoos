@@ -1,57 +1,75 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
-import { Navigation, Pagination } from "swiper";
+import { Navigation } from "swiper";
 import { graphql, useStaticQuery } from "gatsby";
 
 const Reviews = () => {
-  const data = useStaticQuery(graphql`
-    query {
-      allSanityReview(sort: { fields: _createdAt, order: DESC }){
-        nodes {
-          id
-          reviewer
-          comment
+    const data = useStaticQuery(graphql`
+        query {
+            allSanityReview(sort: { fields: _createdAt, order: DESC }) {
+                nodes {
+                    id
+                    reviewer
+                    comment
+                }
+            }
         }
-      }
-    }
-  `);
+    `);
 
-  return (
-    <div className="reviews">
-      <div className="header">
-        <h1 className="title">Hear What Our Clients Have to Say</h1>
-        <div className="actions">
-          <BsArrowLeft className="icon swiper-button-prev" />
-          <BsArrowRight className="icon swiper-button-next" />
-        </div>
-      </div>
+    return (
+        <section className="reviews">
+            <div className="inner">
+                <header className="sectionHead withActions">
+                    <div>
+                        <p className="eyebrow">Client stories</p>
+                        <h2 className="display">
+                            Hear What Our Clients <em>Have to Say</em>
+                        </h2>
+                        <span className="rule" />
+                    </div>
+                    <div className="actions">
+                        <button type="button" className="arrowBtn reviews-prev" aria-label="Previous review">
+                            <BsArrowLeft />
+                        </button>
+                        <button type="button" className="arrowBtn reviews-next" aria-label="Next review">
+                            <BsArrowRight />
+                        </button>
+                    </div>
+                </header>
 
-      <Swiper
-        spaceBetween={50}
-        slidesPerView={3}
-        modules={[Navigation, Pagination]}
-        navigation={{
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
-        }}
-        breakpoints={{
-          200: { slidesPerView: 1 },
-          960: { slidesPerView: 2 },
-          1450: { slidesPerView: 3 },
-        }}
-      >
-        {data.allSanityReview.nodes.map((review) => (
-          <SwiperSlide key={review.id}>
-            <div className="reviewWrapper">
-              <p className="content">{review.comment}</p>
-              <p className="person">- {review.reviewer}</p>
+                <Swiper
+                    spaceBetween={24}
+                    modules={[Navigation]}
+                    navigation={{
+                        nextEl: ".reviews-next",
+                        prevEl: ".reviews-prev",
+                    }}
+                    breakpoints={{
+                        200: { slidesPerView: 1 },
+                        800: { slidesPerView: 2 },
+                        1200: { slidesPerView: 3 },
+                    }}
+                >
+                    {data.allSanityReview.nodes.map((review) => (
+                        <SwiperSlide key={review.id}>
+                            <figure className="reviewWrapper">
+                                <span className="quote" aria-hidden="true">
+                                    “
+                                </span>
+                                <blockquote className="content">
+                                    {review.comment}
+                                </blockquote>
+                                <figcaption className="person">
+                                    <span className="dash" /> {review.reviewer}
+                                </figcaption>
+                            </figure>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
-  );
+        </section>
+    );
 };
 
 export default Reviews;

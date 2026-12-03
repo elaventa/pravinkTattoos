@@ -5,6 +5,7 @@ import Masonry from "react-masonry-css";
 import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer";
 import "../styles/index.scss";
+import { Helmet } from "react-helmet";
 
 const GalleryPage = () => {
   const data = useStaticQuery(graphql`
@@ -40,10 +41,20 @@ const GalleryPage = () => {
 
   return (
     <>
+      <Helmet title="Tattoo Gallery | Prav Ink Tattoos, Goa">
+        <meta name="description" content="Browse fine-line, dot-work, black & grey and colour tattoos by Prav Ink Tattoos – three studios in Palolem & Agonda, South Goa." />
+        <link rel="canonical" href="https://pravinktattoo.com/category/" />
+      </Helmet>
       <Navbar />
       <section className="categoryGallery">
         {/* Page Title */}
-        <h1 className="pageTitle">Our Tattoo Gallery</h1>
+        <header className="sectionHead center galleryHead">
+          <p className="eyebrow">Real art · Real stories</p>
+          <h1 className="display">
+            Our Tattoo <em>Gallery</em>
+          </h1>
+          <span className="rule" />
+        </header>
 
         {/* Tabs */}
         <div className="tabsWrapper">
@@ -69,8 +80,8 @@ const GalleryPage = () => {
           {filteredImages.map((imgItem, idx) => {
             const img = getImage(imgItem.image.asset);
             return (
-              <div className="galleryCard" key={imgItem.id + idx}>
-                <GatsbyImage image={img} alt={`Tattoo ${idx}`} className="tattooImg" />
+              <div className="galleryCard frame" key={imgItem.id + idx}>
+                <GatsbyImage image={img} alt={`${categories.find((c) => c._id === activeTab)?.title || "Tattoo"} tattoo by Prav Ink Tattoos, Goa`} className="tattooImg" />
               </div>
             );
           })}

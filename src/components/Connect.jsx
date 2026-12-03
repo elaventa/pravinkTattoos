@@ -1,100 +1,73 @@
 import React from "react";
-import {
-    BsArrowRight,
-} from "react-icons/bs";
+import { BsArrowRight, BsTelephone, BsEnvelope, BsInstagram, BsWhatsapp } from "react-icons/bs";
 import { StaticImage } from "gatsby-plugin-image";
+import { Link } from "gatsby";
+import locations from "../data/locations";
 
 const Connect = () => {
     return (
         <section id="connect" className="connect">
-            <div className="image">
-                <StaticImage
-                    placeholder="blurred"
-                    layout="constrained"
-                    src="../images/connect.png"
-                    alt="logo of pravinkTattoos"
-                    className="logo"
-                />
-            </div>
-
-            <div className="content">
-                <h1 className="title">Connect With us</h1>
-                <div className="row">
-                    <div className="col">
-                        <h2 className="subTitle">Call Us</h2>
-                        <a href="tel:+919921209571">
-                            <p className="subContent">+91 99212 09571</p>
-                        </a>
-                    </div>
-
-                    <div className="col">
-                        <h2 className="subTitle">Mail Us</h2>
-                        <a href="mailto:pravinkhavadiya@gmail.com">
-                            <p className="subContent">
-                                pravinkhavadiya@gmail.com
-                            </p>
-                        </a>
-                    </div>
+            <div className="inner">
+                <div className="image frame">
+                    <StaticImage
+                        placeholder="blurred"
+                        layout="constrained"
+                        src="../images/connect.png"
+                        alt="Artist tattooing a client at Prav Ink Tattoos, Goa"
+                        className="photo"
+                    />
                 </div>
 
-                <div className="row">
-                    <div className="col">
-                        <h2 className="subTitle">Locate Us</h2>
-                        <p className="subContent">
-                            Shop No.1, House No.235/C, <br />
-                            Beach Near Sun Moon Guest House, <br />
-                            Palolem, Canacona, Goa
-                        </p>
+                <div className="content">
+                    <p className="eyebrow">Book your session</p>
+                    <h2 className="display">
+                        Connect <em>with us</em>
+                    </h2>
+                    <span className="rule" />
+
+                    <div className="rows">
+                        <a href="tel:+919921209571" className="row">
+                            <span className="label">
+                                <BsTelephone /> Call us
+                            </span>
+                            <span className="value">+91 99212 09571</span>
+                        </a>
+                        <a href="mailto:pravinkhavadiya@gmail.com" className="row">
+                            <span className="label">
+                                <BsEnvelope /> Mail us
+                            </span>
+                            <span className="value">pravinkhavadiya@gmail.com</span>
+                        </a>
+                        <div className="row studiosRow">
+                            <span className="label">Locate us – 3 studios</span>
+                            <span className="value">
+                                {locations.map((loc) => (
+                                    <Link key={loc.slug} to={`/${loc.slug}/`}>
+                                        {loc.shortName}
+                                        <small>{loc.badge}</small>
+                                    </Link>
+                                ))}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="actions">
                         <a
+                            href="https://wa.me/919921209571"
                             target="_blank"
                             rel="noreferrer"
-                            href="https://goo.gl/maps/2qoAQDcxfps4hM4H8"
+                            className="btn light"
                         >
-                            <button className="btn hollow">
-                                Show us on map
-                                <BsArrowRight className="hidden" />
-                            </button>
+                            <BsWhatsapp /> WhatsApp us
                         </a>
-                    </div>
-                </div>
-
-                <div className="social">
-                    <h3 className="subTitle">Find us on social media</h3>
-                    <div className="icons">
                         <a
                             target="_blank"
                             rel="noreferrer"
                             href="https://instagram.com/pravinktattoos"
+                            className="textLink light"
                         >
-                            <StaticImage
-                                placeholder="blurred"
-                                layout="constrained"
-                                src="../images/instagram-icon.png"
-                                alt="Instagram"
-                                width={25}
-                            />
+                            <BsInstagram /> Instagram <BsArrowRight />
                         </a>
-                        <a
-                            target="_blank"
-                            rel="noreferrer"
-                            href="https://wa.me/+919921209571"
-                        >
-                            <StaticImage
-                                placeholder="blurred"
-                                layout="constrained"
-                                src="../images/whatsapp-icon.png"
-                                alt="WhatsApp"
-                                width={25}
-                            />
-                        </a>
-                        {/* 
-                        <a
-                            target="_blank"
-                            rel="noreferrer"
-                            href="https://instagram.com/pravinktattoos"
-                        >
-                            <BsFacebook style={{ fontSize: 25 }} />
-                        </a> */}
                     </div>
                 </div>
             </div>

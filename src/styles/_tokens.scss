@@ -1,0 +1,181 @@
+// Global utility classes. Variables & mixins live in _vars.scss
+@import "./vars";
+
+// ---------- Global text utilities ----------
+.eyebrow {
+    font-family: $sans;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: $muted;
+}
+.display {
+    font-family: $serif;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: $ink;
+    em {
+        font-style: italic;
+        font-weight: 400;
+    }
+}
+.rule {
+    display: block;
+    width: 56px;
+    height: 1px;
+    background: currentColor;
+    color: $ink;
+    margin: 22px 0;
+}
+.lede {
+    font-size: 17px;
+    line-height: 1.75;
+    font-weight: 300;
+    color: $ink-soft;
+    max-width: 560px;
+}
+.smallCaps {
+    font-family: $sans;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin: 34px 0 14px;
+}
+.num {
+    font-family: $serif;
+    font-style: italic;
+    color: $muted;
+}
+
+// Section heading block: eyebrow, serif title, short rule
+.sectionHead {
+    margin-bottom: 40px;
+    .display {
+        font-size: 52px;
+        margin-top: 14px;
+        @media (max-width: 768px) {
+            font-size: 36px;
+        }
+    }
+    .rule {
+        margin-bottom: 0;
+    }
+    &.center {
+        text-align: center;
+        .rule {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .lede {
+            margin: 22px auto 0;
+        }
+    }
+    &.withActions {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+    }
+}
+
+// ---------- Buttons & links ----------
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: $sans;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: $ink;
+    color: $paper;
+    border: 1px solid $ink;
+    border-radius: 0;
+    padding: 16px 28px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, gap 0.3s ease;
+    &:hover {
+        background: #3a3936;
+        gap: 16px;
+    }
+    &:disabled {
+        opacity: 0.5;
+        cursor: wait;
+    }
+    &.light {
+        background: $paper;
+        color: $ink;
+        border-color: $paper;
+        &:hover {
+            background: #fff;
+        }
+    }
+    &.outline {
+        background: transparent;
+        color: $ink;
+        &:hover {
+            background: $ink;
+            color: $paper;
+        }
+    }
+}
+.textLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: $ink;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 4px;
+    background: none;
+    cursor: pointer;
+    transition: gap 0.3s ease;
+    &:hover {
+        gap: 16px;
+    }
+    &.light {
+        color: $paper;
+    }
+}
+
+// Square arrow buttons used by the carousels
+.arrowBtn {
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $ink;
+    color: $ink;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+    &:hover {
+        background: $ink;
+        color: $paper;
+    }
+    &.swiper-button-disabled {
+        opacity: 0.3;
+    }
+}
+
+// White "print" frame around photos, like a pinned poster
+.frame {
+    background: $white;
+    border: 1px solid $hair;
+    padding: 10px;
+}
+
+// Ink-wash mountains & leaves cut out of the posters (transparent PNGs)
+.decor {
+    position: absolute !important;
+    pointer-events: none;
+    z-index: 0;
+}
