@@ -110,10 +110,11 @@ const Showcase = () => {
             </div>
             <div className="photo">
               <StaticImage
-                src="../images/header.png"
-                alt="Artist tattooing a client at a Prav Ink Tattoos studio in South Goa"
+                src="../images/studio/stencil-placement.jpg"
+                alt="Prav Ink Tattoos artist placing a stencil on a client's arm"
                 placeholder="blurred"
                 layout="fullWidth"
+                loading="eager"
                 className="photoImg"
               />
             </div>
@@ -125,7 +126,7 @@ const Showcase = () => {
           return (
             <SwiperSlide key={index}>
               <div className="photoSlide">
-                <GatsbyImage image={bgImage} alt={slide.title} className="bg" />
+                <GatsbyImage image={bgImage} alt={slide.title} className="bg" loading="eager" />
                 <div className="shade" />
                 <div className="content">
                   <motion.p

@@ -32,8 +32,8 @@ const AboutTeam = () => {
                     <StaticImage
                         placeholder="blurred"
                         layout="constrained"
-                        src="../images/aboutTeam.png"
-                        alt="Prav Ink Tattoos artists at work in the studio"
+                        src="../images/studio/consultation.jpg"
+                        alt="Prav Ink Tattoos artist with a client in the studio"
                         className="img"
                     />
                 </div>

@@ -17,6 +17,9 @@ import Piercing from "../components/Piercing/Piercing";
 import FloatingSocial from "../components/FloatingSocial/FloatingSocial";
 import Studios from "../components/Studios";
 import HomeArtists from "../components/HomeArtists";
+import StatsBar from "../components/StatsBar";
+import StylesPortfolio from "../components/StylesPortfolio";
+import Founder from "../components/Founder";
 import { organizationSchema, SITE_URL } from "../data/locations";
 import Intro from "../components/Intro/Intro";
 import { consumeIntroRequest, INTRO_EVENT } from "../utils/intro";
@@ -81,6 +84,9 @@ const IndexPage = ({ location }) => {
             </AnimatePresence>
             <Navbar />
             <Showcase />
+            <StatsBar />
+            <StylesPortfolio />
+            <Founder />
             <Studios />
             <HowTheyDo />
             <Works />

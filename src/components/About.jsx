@@ -31,8 +31,8 @@ const About = () => {
                     <StaticImage
                         placeholder="blurred"
                         layout="constrained"
-                        src="../images/asset.png"
-                        alt="Tattoo artist working with a client at Prav Ink Tattoos"
+                        src="../images/studio/client-in-chair.jpg"
+                        alt="Smiling client getting tattooed at Prav Ink Tattoos"
                         width={700}
                     />
                 </div>

@@ -2,7 +2,7 @@
 // Every location page, the home-page "Our Studios" section, the hero banner,
 // the footer and the SEO structured data read from this file.
 //
-// TODO (client): fill in the fields marked TODO for the two newer studios.
+// Addresses, map links and Google ratings come from each studio's Google listing.
 // Anything left as null is simply hidden on the site (nothing breaks).
 
 export const SITE_URL = "https://pravinktattoo.com";
@@ -30,6 +30,8 @@ const locations = [
         street: "Shop No.1, House No.235/C, Beach Near Sun Moon Guest House",
         locality: "Palolem, Canacona",
         mapUrl: "https://goo.gl/maps/2qoAQDcxfps4hM4H8",
+        // Google listing "Prav Ink Tattoos Professional" (checked 4 Dec 2026)
+        google: { rating: 4.9, count: 542, url: "https://maps.google.com/?cid=3565445586487831661" },
         directions:
             "Walk along Palolem Beach towards Sun Moon Guest House – our studio is Shop No.1 in House No.235/C, right beside it. Not sure? Send us a WhatsApp and we'll share a live location pin.",
         // Images from src/images/branch-work shown on this page
@@ -50,15 +52,18 @@ const locations = [
         tagline: "Our premium studio between Palolem and Agonda",
         intro:
             "Opened last year, our premium studio sits on the road between Palolem and Agonda – easy to reach from either beach. A spacious, air-conditioned setting for longer sessions, sleeves and detailed custom work.",
-        // TODO (client): exact address of the Palolem–Agonda studio
-        addressLines: null,
-        street: null,
-        locality: "Between Palolem and Agonda, Canacona",
-        // TODO (client): Google Maps share link for this studio
-        mapUrl: null,
-        // TODO (client): a nearby landmark makes this much more useful
+        // Address & link from the Google listing "Prav ink Tattoos Agonda"
+        addressLines: [
+            "Shop No. 2, Landmark Palolem Plaza",
+            "Agonda Road, Devabag",
+            "Canacona, Goa 403702",
+        ],
+        street: "Shop No. 2, Landmark Palolem Plaza, Agonda Road, Devabag",
+        locality: "Palolem Plaza, Agonda Road, Canacona",
+        mapUrl: "https://maps.google.com/?cid=3026814443472646979",
+        google: { rating: 5.0, count: 55, url: "https://maps.google.com/?cid=3026814443472646979" },
         directions:
-            "Located on the main road between Palolem and Agonda beaches. Message us on WhatsApp for a live location pin and we'll guide you in.",
+            "Find us at Shop No. 2 in Landmark Palolem Plaza, on Agonda Road just outside Palolem. Tap “Open in Google Maps” for directions, or message us on WhatsApp for a live location pin.",
         work: [
             "ganesha-sleeve-tattoo.jpg",
             "forearm-sleeve-tattoo.jpg",
@@ -76,15 +81,18 @@ const locations = [
         tagline: "Our newest studio, right on Agonda Beach",
         intro:
             "Our newest studio brings Prav Ink Tattoos to Agonda Beach. Same artists, same hygiene standards and the same custom-design process – now a short walk from the sand at Agonda.",
-        // TODO (client): exact address of the Agonda Beach studio
-        addressLines: null,
-        street: null,
+        // Address & link from the Google listing "Prav Ink Tattoos" (Agonda)
+        addressLines: [
+            "Main Agonda Beach Road",
+            "Next to Juno's Gelato, Agonda",
+            "Canacona, Goa 403702",
+        ],
+        street: "Main Agonda Beach Road, next to Juno's Gelato",
         locality: "Agonda Beach, Canacona",
-        // TODO (client): Google Maps share link for this studio
-        mapUrl: null,
-        // TODO (client): add a nearby landmark
+        mapUrl: "https://maps.google.com/?cid=15310044199730069506",
+        google: { rating: 5.0, count: 11, url: "https://maps.google.com/?cid=15310044199730069506" },
         directions:
-            "Find us on Agonda Beach. Message us on WhatsApp for a live location pin and we'll guide you in.",
+            "We're on the main Agonda Beach Road, right next to Juno's Gelato. Tap “Open in Google Maps” for directions, or message us on WhatsApp for a live location pin.",
         work: [
             "om-fine-line-tattoo.jpg",
             "fine-line-memorial-tattoo.jpg",
@@ -133,6 +141,18 @@ export const ARTISTS = [
         about: null,
     },
 ];
+
+// Google reviews badge (Reviews section) – real numbers from Google Maps.
+// Update these now and then; set a value to null to hide that part of the badge.
+export const GOOGLE_REVIEWS = {
+    rating: 4.9, // across all 3 studios (checked 4 Dec 2026)
+    count: "600+", // 542 Palolem + 55 Palolem Plaza + 11 Agonda Beach
+    url: "https://maps.google.com/?cid=3565445586487831661", // main studio's reviews
+};
+
+// WhatsApp link with a ready-made message
+export const bookingUrl = (message) =>
+    `${WHATSAPP}?text=${encodeURIComponent(message)}`;
 
 export const SERVICES = [
     "Custom tattoo design",

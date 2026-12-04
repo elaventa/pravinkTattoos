@@ -83,23 +83,26 @@ const steps = [
 const stepPhotos = [
     <StaticImage
         key="p1"
-        src="../images/aboutTeam.png"
-        alt="Consultation with the artists at Prav Ink Tattoos"
+        src="../images/studio/consultation.jpg"
+        alt="Artist discussing tattoo placement with a client at Prav Ink Tattoos"
         placeholder="blurred"
+        loading="eager"
         className="stepImg"
     />,
     <StaticImage
         key="p2"
-        src="../images/branch-work/sacred-geometry-tattoo.jpg"
-        alt="Custom sacred geometry tattoo design by Prav Ink Tattoos"
+        src="../images/studio/stencil-placement.jpg"
+        alt="Artist placing a custom design stencil on a client's arm"
         placeholder="blurred"
+        loading="eager"
         className="stepImg"
     />,
     <StaticImage
         key="p3"
-        src="../images/connect.png"
-        alt="Artist tattooing a client at Prav Ink Tattoos"
+        src="../images/studio/client-in-chair.jpg"
+        alt="Client relaxing in the chair while getting tattooed at Prav Ink Tattoos"
         placeholder="blurred"
+        loading="eager"
         className="stepImg"
     />,
     <StaticImage
@@ -107,6 +110,7 @@ const stepPhotos = [
         src="../images/branch-work/om-fine-line-tattoo.jpg"
         alt="Happy client showing her healed fine-line tattoo"
         placeholder="blurred"
+        loading="eager"
         className="stepImg"
     />,
 ];

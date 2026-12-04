@@ -12,8 +12,8 @@ const Connect = () => {
                     <StaticImage
                         placeholder="blurred"
                         layout="constrained"
-                        src="../images/connect.png"
-                        alt="Artist tattooing a client at Prav Ink Tattoos, Goa"
+                        src="../images/studio/studio-room.jpg"
+                        alt="Inside a Prav Ink Tattoos studio – tattoo chair, flash art and plants"
                         className="photo"
                     />
                 </div>

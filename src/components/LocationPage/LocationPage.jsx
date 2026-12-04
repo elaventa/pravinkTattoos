@@ -194,6 +194,18 @@ const LocationPage = ({ slug }) => {
                                     : `${loc.locality}, Goa 403702`}
                             </span>
                         </p>
+                        {loc.google && (
+                            <a
+                                className="googleRating"
+                                href={loc.google.url}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                <span className="stars" aria-hidden="true">★</span>
+                                <strong>{loc.google.rating.toFixed(1)}</strong>
+                                <span>· {loc.google.count} reviews on Google</span>
+                            </a>
+                        )}
                         <h3 className="smallCaps">How to find us</h3>
                         <p>{loc.directions}</p>
                         <div className="visitActions">
