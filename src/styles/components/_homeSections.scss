@@ -144,35 +144,60 @@
 .founder {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
-    min-height: 640px;
+    min-height: 600px;
     background: $paper-deep;
     border-top: 1px solid $hair;
     border-bottom: 1px solid $hair;
+    // keep photo + text within the site's content width on wide screens
+    padding: 0 max(2vw, calc((100% - 1240px) / 2));
     @media (max-width: 900px) {
         grid-template-columns: 1fr;
+        padding: 0;
     }
+    // The founder's photo as a framed print pinned to the poster (white
+    // border, slight tilt, a strip of tape) – on every screen size
     .photo {
         position: relative;
-        overflow: hidden;
-        background: $ink;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 40px;
         @media (max-width: 900px) {
-            height: 70vh;
-            max-height: 560px;
+            padding: 64px 0 8px;
         }
         .photoImg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            position: relative;
+            width: min(30vw, 400px);
+            aspect-ratio: 4 / 5;
+            border: 12px solid $white;
+            outline: 1px solid $hair;
+            box-shadow: 0 30px 60px -28px rgba(27, 27, 27, 0.5);
+            transform: rotate(-2.5deg);
+            @media (max-width: 900px) {
+                width: min(62vw, 300px);
+                border-width: 10px;
+                box-shadow: 0 22px 40px -18px rgba(27, 27, 27, 0.45);
+            }
         }
-        // soft fade into the paper, like the sample
-        &::after {
+        // strip of tape holding the print
+        &::before {
             content: "";
             position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, transparent 70%, rgba(235, 230, 221, 0.9) 100%);
+            top: calc(50% - min(30vw, 400px) * 0.625 - 14px);
+            left: 50%;
+            z-index: 2;
+            width: 110px;
+            height: 30px;
+            margin-left: -55px;
+            background: rgba(244, 241, 235, 0.75);
+            border: 1px solid rgba(27, 27, 27, 0.06);
+            transform: rotate(-6deg);
+            box-shadow: 0 1px 3px rgba(27, 27, 27, 0.12);
             @media (max-width: 900px) {
-                background: linear-gradient(0deg, rgba(235, 230, 221, 0.95) 0%, transparent 30%);
+                top: 52px;
+                width: 92px;
+                height: 26px;
+                margin-left: -46px;
             }
         }
     }
@@ -181,9 +206,16 @@
         overflow: hidden;
         display: flex;
         align-items: center;
-        padding: 90px 7vw;
+        padding: 90px 4vw 90px 3vw;
         @media (max-width: 900px) {
-            padding: 30px 7vw 80px;
+            padding: 34px 7vw 80px;
+            .text {
+                margin: 0 auto;
+                text-align: center;
+            }
+            .actions {
+                justify-content: center;
+            }
         }
     }
     .lotus {
