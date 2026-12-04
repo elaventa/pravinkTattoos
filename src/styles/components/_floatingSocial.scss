@@ -37,3 +37,206 @@
         }
     }
 }
+
+// ---------- Phones: booking bar replaces the floating icons ----------
+.bookingBar {
+    display: none;
+}
+@media (max-width: 768px) {
+    .floating-social {
+        display: none;
+    }
+    body {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+    .bookingBar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 95;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 1fr 1fr;
+        background: rgba(244, 241, 235, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid $hair;
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: 0 -10px 30px -20px rgba(27, 27, 27, 0.4);
+    }
+    .barBtn {
+        height: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        color: $ink;
+        font-family: $sans;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+        min-width: 0;
+        @media (max-width: 360px) {
+            font-size: 9px;
+            letter-spacing: 0.05em;
+        }
+        text-transform: uppercase;
+        cursor: pointer;
+        svg {
+            font-size: 19px;
+        }
+        & + .barBtn {
+            border-left: 1px solid $hair;
+        }
+        &.main {
+            background: $ink;
+            color: $paper;
+            border-left: none;
+            & + .barBtn {
+                border-left: none;
+            }
+        }
+    }
+}
+
+// Studio chooser sheet (Directions)
+.studioSheetBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(20, 20, 20, 0.45);
+    display: flex;
+    align-items: flex-end;
+    animation: sheetFade 0.25s ease;
+}
+.studioSheet {
+    width: 100%;
+    background: $paper;
+    padding: 22px 6vw calc(26px + env(safe-area-inset-bottom));
+    border-top: 1px solid $hair;
+    animation: sheetUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .sheetHead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        .close {
+            width: 40px;
+            height: 40px;
+            border: 1px solid $hair;
+            background: none;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $ink;
+        }
+    }
+    ul {
+        list-style: none;
+        border-top: 1px solid $hair;
+    }
+    li a {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 44px 16px 0;
+        border-bottom: 1px solid $hair;
+        color: $ink;
+        .name {
+            font-family: $serif;
+            font-size: 22px;
+        }
+        .tag {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: $muted;
+        }
+        .go {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+        }
+        .openStatus {
+            margin-top: 4px;
+        }
+    }
+}
+@keyframes sheetUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: none;
+    }
+}
+@keyframes sheetFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+// ---------- Open / closed badge ----------
+.openStatus {
+    .openBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: $muted;
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #b9b4aa;
+        }
+        &.isOpen {
+            color: #2f6b3a;
+            .dot {
+                background: #3c9a4f;
+                box-shadow: 0 0 0 3px rgba(60, 154, 79, 0.18);
+            }
+        }
+        &.isClosed {
+            color: #9a3b2f;
+            .dot {
+                background: #c0503f;
+            }
+        }
+    }
+    &.long {
+        margin: 18px 0 6px;
+    }
+    .hoursTable {
+        margin-top: 10px;
+        border-collapse: collapse;
+        font-size: 14px;
+        th {
+            text-align: left;
+            font-weight: 500;
+            padding: 3px 20px 3px 0;
+        }
+        td {
+            color: $ink-soft;
+            font-weight: 300;
+        }
+    }
+}
+.studios .studioCard .openStatus {
+    margin: 10px 0 2px;
+}

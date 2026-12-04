@@ -4,11 +4,14 @@ import { BsArrowLeft, BsArrowRight, BsInstagram } from "react-icons/bs";
 import { Navigation, Autoplay } from "swiper";
 import { graphql, useStaticQuery, Link } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
+import { INSTAGRAM, INSTAGRAM_HANDLE } from "../data/locations";
+import { useSiteContent } from "../data/useSiteContent";
 
 const Works = () => {
     // Swiper's loop + breakpoints differ between server and browser,
     // so the carousel is rendered in the browser only (avoids hydration errors).
     const [isClient, setIsClient] = useState(false);
+    const { galleryMeta } = useSiteContent();
     useEffect(() => setIsClient(true), []);
 
     // Fetch data from Sanity
@@ -17,6 +20,7 @@ const Works = () => {
             allSanityGalleryImage(sort: { fields: _createdAt, order: DESC }) {
                 nodes {
                     id
+                    _id
                     image {
                         asset {
                             gatsbyImageData(width: 600, placeholder: BLURRED)
@@ -82,7 +86,11 @@ const Works = () => {
                         <div className="frame">
                             <GatsbyImage
                                 image={getImage(img.image.asset)}
-                                alt={`Tattoo by Prav Ink Tattoos, Goa – recent work ${i + 1}`}
+                                alt={
+                                    galleryMeta[img._id]?.alt
+                                        ? `${galleryMeta[img._id].alt} – Prav Ink Tattoos, Goa`
+                                        : `Tattoo by Prav Ink Tattoos, Goa – recent work ${i + 1}`
+                                }
                             />
                         </div>
                     </SwiperSlide>
@@ -97,10 +105,10 @@ const Works = () => {
                 <a
                     target="_blank"
                     rel="noreferrer"
-                    href="https://instagram.com/pravinktattoos"
+                    href={INSTAGRAM}
                     className="textLink"
                 >
-                    <BsInstagram /> Follow @pravinktattoos
+                    <BsInstagram /> Follow {INSTAGRAM_HANDLE}
                 </a>
             </div>
         </section>

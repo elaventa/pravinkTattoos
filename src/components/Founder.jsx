@@ -1,7 +1,10 @@
 import React from "react";
 import { Link } from "gatsby";
-import { StaticImage } from "gatsby-plugin-image";
+import { GatsbyImage, StaticImage } from "gatsby-plugin-image";
+import { useSiteContent } from "../data/useSiteContent";
+import { sanityImage, hotspotPosition } from "../utils/sanityImage";
 import { BsArrowRight, BsWhatsapp } from "react-icons/bs";
+import { WHATSAPP } from "../data/locations";
 
 // Fine-line lotus, drawn like a flash-sheet sketch
 const Lotus = () => (
@@ -39,53 +42,61 @@ const Lotus = () => (
     </svg>
 );
 
-const Founder = () => (
-    <section className="founder">
-        <div className="photo">
-            <StaticImage
-                src="../images/founder/prav.jpg"
-                alt="Prav, founder and lead tattoo artist of Prav Ink Tattoos"
-                placeholder="blurred"
-                className="photoImg"
-                objectPosition="50% 20%"
-            />
-        </div>
-
-        <div className="paper">
-            <Lotus />
-            <div className="text">
-                <p className="eyebrow">Meet the founder</p>
-                <h2 className="display">Prav</h2>
-                <p className="role">Founder &amp; Lead Tattoo Artist</p>
-                <p className="pill">
-                    <span className="dot" /> 14 Years of Tattooing Experience
-                </p>
-                <p className="lede">
-                    A fine-line and delicate dotwork artist, specialising in
-                    custom, meaningful and timeless tattoo designs. Every detail
-                    is created with patience, balance and care.
-                </p>
-                <p className="signature" aria-hidden="true">
-                    Prav
-                </p>
-                <div className="actions">
-                    <a
-                        href={`https://wa.me/919921209571?text=${encodeURIComponent(
-                            "Hi Prav Ink Tattoos! I'd like to book a tattoo with Prav."
-                        )}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn"
-                    >
-                        <BsWhatsapp /> Book with Prav
-                    </a>
-                    <Link to="/portfolio" className="textLink">
-                        Meet the team <BsArrowRight />
-                    </Link>
+const Founder = () => {
+    const { founder, years } = useSiteContent();
+    const first = founder.name.split(" ")[0];
+    return (
+        <section className="founder">
+            <div className="photo">
+                {founder.photo ? (
+                    <GatsbyImage
+                        image={sanityImage(founder.photo, { width: 900 })}
+                        alt={`${founder.name}, ${founder.role.toLowerCase()} of Prav Ink Tattoos`}
+                        className="photoImg"
+                        objectPosition={hotspotPosition(founder.photo, "50% 20%")}
+                    />
+                ) : (
+                    <StaticImage
+                        src="../images/founder/prav.jpg"
+                        alt="Prav, founder and lead tattoo artist of Prav Ink Tattoos"
+                        placeholder="blurred"
+                        className="photoImg"
+                        objectPosition="50% 20%"
+                    />
+                )}
+            </div>
+            <div className="paper">
+                <Lotus />
+                <div className="text">
+                    <p className="eyebrow">Meet the founder</p>
+                    <h2 className="display">{founder.name}</h2>
+                    <p className="role">{founder.role}</p>
+                    <p className="pill">
+                        <span className="dot" /> {years} Years of Tattooing Experience
+                    </p>
+                    <p className="lede">{founder.bio}</p>
+                    <p className="signature" aria-hidden="true">
+                        {first}
+                    </p>
+                    <div className="actions">
+                        <a
+                            href={`${WHATSAPP}?text=${encodeURIComponent(
+                                `Hi Prav Ink Tattoos! I'd like to book a tattoo with ${first}.`
+                            )}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn"
+                        >
+                            <BsWhatsapp /> Book with {first}
+                        </a>
+                        <Link to="/portfolio" className="textLink">
+                            Meet the team <BsArrowRight />
+                        </Link>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-);
+        </section>
+    );
+};
 
 export default Founder;

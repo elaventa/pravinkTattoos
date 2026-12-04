@@ -1,12 +1,15 @@
-import { StaticImage } from "gatsby-plugin-image";
+import { GatsbyImage, StaticImage } from "gatsby-plugin-image";
 import React from "react";
+import { Link } from "gatsby";
+import { useSiteContent, artistSlug } from "../data/useSiteContent";
+import { sanityImage, hotspotPosition } from "../utils/sanityImage";
 
 // Images must be listed literally for StaticImage, so each card is written out.
 const Card = ({ image, name, years, specialization, highlight }) => (
     <article className={`teamCard ${highlight ? "highlight" : ""}`}>
         <div className="frame">{image}</div>
         <div className="content">
-            <p className="eyebrow">{years} years experience</p>
+            <p className="eyebrow">{years ? `${years} years experience` : "Tattoo artist"}</p>
             <h3 className="name">{name}</h3>
             <span className="rule" />
             <p className="spec">{specialization}</p>
@@ -14,7 +17,44 @@ const Card = ({ image, name, years, specialization, highlight }) => (
     </article>
 );
 
+// Once artists are added in Sanity Studio, the team comes from there.
+const StudioTeam = ({ artists }) => {
+    const card = (a, highlight) => {
+        const inner = (
+            <Card
+                highlight={highlight}
+                name={a.name || "Resident Artist"}
+                years={a.years}
+                specialization={a.styles || a.role}
+                image={
+                    <GatsbyImage
+                        image={sanityImage(a.photo, { width: highlight ? 700 : 500 })}
+                        alt={`${a.name || "Tattoo artist"}, tattoo artist at Prav Ink Tattoos`}
+                        objectPosition={hotspotPosition(a.photo, "50% 30%")}
+                    />
+                }
+            />
+        );
+        return artistSlug(a) ? (
+            <Link key={a.key} to={`/artists/${artistSlug(a)}/`} className="teamLink">
+                {inner}
+            </Link>
+        ) : (
+            <React.Fragment key={a.key}>{inner}</React.Fragment>
+        );
+    };
+    const [lead, ...rest] = artists;
+    return (
+        <>
+            <div className="lead">{card(lead, true)}</div>
+            {rest.length > 0 && <div className="grid">{rest.map((a) => card(a, false))}</div>}
+        </>
+    );
+};
+
 const Team = () => {
+    const { artists } = useSiteContent();
+    const fromStudio = artists.length > 0 && artists.every((a) => a.photo);
     return (
         <section className="teamSection">
             <div className="inner">
@@ -26,6 +66,10 @@ const Team = () => {
                     <span className="rule" />
                 </header>
 
+                {fromStudio ? (
+                    <StudioTeam artists={artists} />
+                ) : (
+                    <>
                 <div className="lead">
                     <Card
                         highlight
@@ -84,6 +128,8 @@ const Team = () => {
                         }
                     />
                 </div>
+                    </>
+                )}
             </div>
         </section>
     );

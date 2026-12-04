@@ -3,7 +3,7 @@
  */
 module.exports = {
   siteMetadata: {
-    title: `Pravink Tattoos`,
+    title: `Prav Ink Tattoos`,
     siteUrl: `https://pravinktattoo.com`
   },
   plugins: ["gatsby-plugin-sass", "gatsby-plugin-image", "gatsby-plugin-react-helmet", "gatsby-plugin-sitemap", {

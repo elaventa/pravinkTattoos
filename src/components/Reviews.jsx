@@ -3,7 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
 import { Navigation } from "swiper";
 import { graphql, useStaticQuery } from "gatsby";
-import { GOOGLE_REVIEWS } from "../data/locations";
+import { useSiteContent } from "../data/useSiteContent";
 
 const GoogleG = () => (
     <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
@@ -16,7 +16,7 @@ const GoogleG = () => (
 
 // Rating badge – only shows what has been filled in (data/locations.js)
 const GoogleBadge = () => {
-    const { rating, count, url } = GOOGLE_REVIEWS;
+    const { rating, count, url } = useSiteContent().google;
     if (!rating && !url) return null;
     const inner = (
         <>
@@ -44,7 +44,15 @@ const GoogleBadge = () => {
     );
 };
 
+// Studio name for a review's "studio" value
+const STUDIO_NAMES = {
+    palolem: "Palolem Beach",
+    "palolem-agonda": "Palolem–Agonda Road",
+    "agonda-beach": "Agonda Beach",
+};
+
 const Reviews = () => {
+    const { reviews: studioReviews, locations } = useSiteContent();
     const data = useStaticQuery(graphql`
         query {
             allSanityReview(sort: { fields: _createdAt, order: DESC }) {
@@ -57,8 +65,16 @@ const Reviews = () => {
         }
     `);
 
+    // Reviews with stars etc. from the Studio; the basic list as a fallback
+    const reviews = studioReviews.length
+        ? studioReviews
+        : data.allSanityReview.nodes.map((r) => ({ ...r, _id: r.id }));
+    const studioName = (slug) =>
+        (locations.find((l) => l.slug === slug) || {}).shortName || STUDIO_NAMES[slug];
+    if (!reviews.length) return null;
+
     return (
-        <section className="reviews">
+        <section className="reviews" id="reviews">
             <div className="inner">
                 <header className="sectionHead withActions">
                     <div>
@@ -92,17 +108,38 @@ const Reviews = () => {
                         1200: { slidesPerView: 3 },
                     }}
                 >
-                    {data.allSanityReview.nodes.map((review) => (
-                        <SwiperSlide key={review.id}>
+                    {reviews.map((review) => (
+                        <SwiperSlide key={review._id}>
                             <figure className="reviewWrapper">
                                 <span className="quote" aria-hidden="true">
                                     “
                                 </span>
+                                {review.rating > 0 && (
+                                    <span
+                                        className="reviewStars"
+                                        role="img"
+                                        aria-label={`${review.rating} out of 5 stars`}
+                                    >
+                                        {"★".repeat(review.rating)}
+                                        <span className="off">{"★".repeat(5 - review.rating)}</span>
+                                    </span>
+                                )}
                                 <blockquote className="content">
                                     {review.comment}
                                 </blockquote>
                                 <figcaption className="person">
                                     <span className="dash" /> {review.reviewer}
+                                    {(review.country || review.studio || review.source) && (
+                                        <span className="reviewMeta">
+                                            {[
+                                                review.country,
+                                                review.studio && studioName(review.studio),
+                                                review.source && `via ${review.source}`,
+                                            ]
+                                                .filter(Boolean)
+                                                .join(" · ")}
+                                        </span>
+                                    )}
                                 </figcaption>
                             </figure>
                         </SwiperSlide>

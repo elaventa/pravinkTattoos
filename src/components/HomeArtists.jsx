@@ -1,10 +1,12 @@
 import React from "react";
 import { graphql, useStaticQuery } from "gatsby";
 import ArtistShowcase from "./ArtistShowcase/ArtistShowcase";
+import { useSiteContent } from "../data/useSiteContent";
 
 // Home-page "Meet the artists" section, using the same expanding gallery
 // as the studio pages. Artist details live in src/data/locations.js (ARTISTS).
 const HomeArtists = () => {
+    const { founder, years } = useSiteContent();
     const data = useStaticQuery(graphql`
         query HomeArtistPhotos {
             artists: allFile(
@@ -35,9 +37,9 @@ const HomeArtists = () => {
                         <span className="rule" />
                     </div>
                     <p className="lede">
-                        Led by Prav – 14 years in fine-line, delicate dot-work
-                        and black & grey realism. Tap an artist to see their
-                        style and book a session.
+                        Led by {founder.name} – {years} years in fine-line,
+                        delicate dot-work and black & grey realism. Tap an
+                        artist to see their style and book a session.
                     </p>
                 </header>
 

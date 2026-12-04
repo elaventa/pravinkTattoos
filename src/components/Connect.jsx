@@ -2,9 +2,11 @@ import React from "react";
 import { BsArrowRight, BsTelephone, BsEnvelope, BsInstagram, BsWhatsapp } from "react-icons/bs";
 import { StaticImage } from "gatsby-plugin-image";
 import { Link } from "gatsby";
-import locations from "../data/locations";
+import { useSiteContent } from "../data/useSiteContent";
+import { EMAIL, INSTAGRAM, PHONE, PHONE_DISPLAY, WHATSAPP } from "../data/locations";
 
 const Connect = () => {
+    const { locations } = useSiteContent();
     return (
         <section id="connect" className="connect">
             <div className="inner">
@@ -26,17 +28,17 @@ const Connect = () => {
                     <span className="rule" />
 
                     <div className="rows">
-                        <a href="tel:+919921209571" className="row">
+                        <a href={`tel:${PHONE}`} className="row">
                             <span className="label">
                                 <BsTelephone /> Call us
                             </span>
-                            <span className="value">+91 99212 09571</span>
+                            <span className="value">{PHONE_DISPLAY}</span>
                         </a>
-                        <a href="mailto:pravinkhavadiya@gmail.com" className="row">
+                        <a href={`mailto:${EMAIL}`} className="row">
                             <span className="label">
                                 <BsEnvelope /> Mail us
                             </span>
-                            <span className="value">pravinkhavadiya@gmail.com</span>
+                            <span className="value">{EMAIL}</span>
                         </a>
                         <div className="row studiosRow">
                             <span className="label">Locate us – 3 studios</span>
@@ -53,7 +55,7 @@ const Connect = () => {
 
                     <div className="actions">
                         <a
-                            href="https://wa.me/919921209571"
+                            href={WHATSAPP}
                             target="_blank"
                             rel="noreferrer"
                             className="btn light"
@@ -63,7 +65,7 @@ const Connect = () => {
                         <a
                             target="_blank"
                             rel="noreferrer"
-                            href="https://instagram.com/pravinktattoos"
+                            href={INSTAGRAM}
                             className="textLink light"
                         >
                             <BsInstagram /> Instagram <BsArrowRight />

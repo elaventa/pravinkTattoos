@@ -3,9 +3,11 @@ import { Link } from "gatsby";
 import { BsArrowRight, BsInstagram, BsWhatsapp } from "react-icons/bs";
 import { IoCallOutline, IoMailOutline } from "react-icons/io5";
 import LogoLight from "./LogoLight";
-import locations from "../data/locations";
+import { useSiteContent } from "../data/useSiteContent";
+import { EMAIL, INSTAGRAM, PHONE, PHONE_DISPLAY, WHATSAPP } from "../data/locations";
 
 const Footer = () => {
+    const { locations } = useSiteContent();
     return (
         <footer id="contact" className="footer">
             <div className="inner">
@@ -19,7 +21,7 @@ const Footer = () => {
                         <a
                             target="_blank"
                             rel="noreferrer"
-                            href="https://instagram.com/pravinktattoos"
+                            href={INSTAGRAM}
                             aria-label="Instagram"
                         >
                             <BsInstagram />
@@ -27,7 +29,7 @@ const Footer = () => {
                         <a
                             target="_blank"
                             rel="noreferrer"
-                            href="https://wa.me/+919921209571"
+                            href={WHATSAPP}
                             aria-label="WhatsApp"
                         >
                             <BsWhatsapp />
@@ -54,20 +56,23 @@ const Footer = () => {
 
                 <div className="col">
                     <h2 className="title">Contact Us</h2>
-                    <a href="tel:+919921209571" className="content">
+                    <a href={`tel:${PHONE}`} className="content">
                         <IoCallOutline className="icon" />
-                        +91 99212 09571
+                        {PHONE_DISPLAY}
                     </a>
-                    <a href="mailto:pravinkhavadiya@gmail.com" className="content">
+                    <a href={`mailto:${EMAIL}`} className="content">
                         <IoMailOutline className="icon" />
-                        pravinkhavadiya@gmail.com
+                        {EMAIL}
                     </a>
                 </div>
 
                 <div className="col">
                     <h2 className="title">Explore</h2>
-                    <Link to="/portfolio" className="content">Portfolio</Link>
-                    <Link to="/category" className="content">Tattoo Gallery</Link>
+                    <Link to="/category/" className="content">Tattoo Gallery</Link>
+                    <Link to="/portfolio/" className="content">Our Artists</Link>
+                    <Link to="/#contact" className="content">Book a Tattoo</Link>
+                    <Link to="/aftercare/" className="content">Aftercare Guide</Link>
+                    <Link to="/#faq" className="content">FAQ</Link>
                     <a
                         href="https://palolempiercingshop.com"
                         target="_blank"

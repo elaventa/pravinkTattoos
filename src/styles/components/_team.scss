@@ -73,3 +73,10 @@
         }
     }
 }
+
+// Cards link to the artist's page when the team comes from Sanity Studio
+.teamSection .teamLink {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}

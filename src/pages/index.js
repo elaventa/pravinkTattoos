@@ -20,6 +20,8 @@ import HomeArtists from "../components/HomeArtists";
 import StatsBar from "../components/StatsBar";
 import StylesPortfolio from "../components/StylesPortfolio";
 import Founder from "../components/Founder";
+import Faq from "../components/Faq";
+import CoverUps from "../components/CoverUps";
 import { organizationSchema, SITE_URL } from "../data/locations";
 import Intro from "../components/Intro/Intro";
 import { consumeIntroRequest, INTRO_EVENT } from "../utils/intro";
@@ -43,7 +45,17 @@ const IndexPage = ({ location }) => {
             const reduceMotion = window.matchMedia(
                 "(prefers-reduced-motion: reduce)"
             ).matches;
-            if (location?.hash || reduceMotion) setIntro(false);
+            // Returning visitors (seen it in the last 7 days) get the short
+            // version: the cream screen simply lifts away.
+            let returning = false;
+            try {
+                const seen = Number(window.localStorage.getItem("pravIntroSeen") || 0);
+                returning = Date.now() - seen < 7 * 24 * 60 * 60 * 1000;
+                window.localStorage.setItem("pravIntroSeen", String(Date.now()));
+            } catch (e) {
+                /* private mode etc. – just play it */
+            }
+            if (location?.hash || reduceMotion || returning) setIntro(false);
         }
 
         const replay = () => {
@@ -59,7 +71,7 @@ const IndexPage = ({ location }) => {
 
     return (
         <>
-            <Helmet title="Prav Ink Tattoos | Tattoo Studios in Palolem & Agonda, Goa">
+            <Helmet title="Prav Ink Tattoos | Tattoo Studios in Palolem & Agonda, Goa" htmlAttributes={{ lang: "en" }}>
                 <meta
                     name="description"
                     content="We aim at customer satisfaction by delivering top class quality service & quality output. Make your body-art experience a positive one and a happy memory one would cherish always"
@@ -90,10 +102,12 @@ const IndexPage = ({ location }) => {
             <Studios />
             <HowTheyDo />
             <Works />
+            <CoverUps />
             <HomeArtists />
             <Connect />
             <About />
             <Reviews />
+            <Faq />
             <Piercing />
             <ReachUs />
             <Footer />

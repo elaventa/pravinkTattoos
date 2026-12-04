@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
+import { sanityImage, hotspotPosition } from "../../utils/sanityImage";
 import { BsArrowRight, BsWhatsapp } from "react-icons/bs";
-import { ARTISTS, BRAND } from "../../data/locations";
+import { BRAND, WHATSAPP_NUMBER } from "../../data/locations";
+import { useSiteContent, artistSlug } from "../../data/useSiteContent";
 
-const WA_NUMBER = "919921209571";
+const WA_NUMBER = WHATSAPP_NUMBER;
 
 const bookingLink = (artist, studio) => {
     const who = artist.name ? ` with ${artist.name}` : "";
@@ -21,16 +23,26 @@ const bookingLink = (artist, studio) => {
  *
  * `photos` = File nodes from src/images/artists (with childImageSharp).
  */
-const ArtistShowcase = ({ photos, studio }) => {
+const ArtistShowcase = ({ photos, studio, studioSlug }) => {
+    const { artists: ARTISTS } = useSiteContent();
     const byName = Object.fromEntries(photos.map((n) => [n.base, n]));
-    const artists = ARTISTS.filter((a) => byName[a.file]);
+    // Photo uploaded in the Studio, else src/images/artists/<file>
+    const photoOf = (a) =>
+        a.photo
+            ? { image: sanityImage(a.photo, { width: 800, aspectRatio: 2 / 3 }), position: hotspotPosition(a.photo, "50% 35%") }
+            : byName[a.file] && { image: getImage(byName[a.file].childImageSharp), position: "50% 35%" };
+    // On a studio page, only artists who work there (none ticked = everywhere)
+    const artists = ARTISTS.filter(
+        (a) =>
+            photoOf(a) &&
+            (!studioSlug || !a.studios || !a.studios.length || a.studios.includes(studioSlug))
+    );
     const [active, setActive] = useState(0);
 
     return (
         <div className="artistShowcase">
             <div
                 className="artistTrack"
-                role="list"
                 onScroll={(e) => {
                     // phones: keep the dots in sync while swiping
                     const el = e.currentTarget;
@@ -45,8 +57,7 @@ const ArtistShowcase = ({ photos, studio }) => {
                     const label = a.name || a.role;
                     return (
                         <article
-                            role="listitem"
-                            key={a.file}
+                            key={a.key}
                             className={`artistPanel ${isActive ? "active" : ""}`}
                             onMouseEnter={() => setActive(i)}
                             onFocus={() => setActive(i)}
@@ -56,10 +67,10 @@ const ArtistShowcase = ({ photos, studio }) => {
                         >
                             <div className="artistPhoto">
                                 <GatsbyImage
-                                    image={getImage(byName[a.file].childImageSharp)}
+                                    image={photoOf(a).image}
                                     alt={`${a.name || "Tattoo artist"} at ${BRAND}`}
                                     className="artistImg"
-                                    objectPosition="50% 35%"
+                                    objectPosition={photoOf(a).position}
                                 />
                                 <span className="artistShade" />
                             </div>
@@ -101,6 +112,15 @@ const ArtistShowcase = ({ photos, studio }) => {
                                     <BsWhatsapp /> Book
                                     {a.name ? ` with ${a.name}` : " a session"}
                                 </a>
+                                {artistSlug(a) && (
+                                    <Link
+                                        to={`/artists/${artistSlug(a)}/`}
+                                        className="textLink artistPageLink"
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        View {a.name}'s page <BsArrowRight />
+                                    </Link>
+                                )}
                             </div>
                         </article>
                     );
@@ -110,7 +130,7 @@ const ArtistShowcase = ({ photos, studio }) => {
             <div className="artistFooter">
                 <div className="dots" aria-hidden="true">
                     {artists.map((a, i) => (
-                        <span key={a.file} className={i === active ? "on" : ""} />
+                        <span key={a.key} className={i === active ? "on" : ""} />
                     ))}
                 </div>
                 <Link to="/portfolio" className="textLink">

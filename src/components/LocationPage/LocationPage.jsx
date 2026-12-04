@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
+import { resolvePhoto, sanityImage } from "../../utils/sanityImage";
 import { Helmet } from "react-helmet";
 import { BsArrowRight, BsArrowUpRight, BsTelephone, BsWhatsapp } from "react-icons/bs";
 import { IoLocationOutline } from "react-icons/io5";
@@ -8,7 +9,9 @@ import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer";
 import FloatingSocial from "../FloatingSocial/FloatingSocial";
 import ArtistShowcase from "../ArtistShowcase/ArtistShowcase";
-import locations, {
+import { useSiteContent } from "../../data/useSiteContent";
+import OpenStatus from "../OpenStatus";
+import {
     BRAND,
     PHONE,
     PHONE_DISPLAY,
@@ -45,6 +48,7 @@ const SectionHead = ({ eyebrow, title }) => (
 );
 
 const LocationPage = ({ slug }) => {
+    const { locations, hours, founder, years } = useSiteContent();
     const loc = locations.find((l) => l.slug === slug);
     const others = locations.filter((l) => l.slug !== slug);
     const [first, second] = splitName(loc.shortName);
@@ -61,6 +65,20 @@ const LocationPage = ({ slug }) => {
                     base
                     childImageSharp {
                         gatsbyImageData(width: 600, placeholder: BLURRED)
+                    }
+                }
+            }
+            fronts: allFile(
+                filter: {
+                    sourceInstanceName: { eq: "images" }
+                    relativeDirectory: { eq: "studio-fronts" }
+                    extension: { regex: "/jpe?g|png|webp/" }
+                }
+            ) {
+                nodes {
+                    name
+                    childImageSharp {
+                        gatsbyImageData(width: 640, placeholder: BLURRED)
                     }
                 }
             }
@@ -81,9 +99,28 @@ const LocationPage = ({ slug }) => {
         }
     `);
 
+    // Tattoo photos: uploaded in the Studio for this studio, else the
+    // built-in ones from src/images/branch-work
     const byName = Object.fromEntries(data.work.nodes.map((n) => [n.base, n]));
-    const work = loc.work.map((f) => byName[f]).filter(Boolean);
+    const work = (loc.work || [])
+        .map((item) => {
+            const p = resolvePhoto(item, byName, { width: 900, aspectRatio: 4 / 5 });
+            if (!p) return null;
+            const local = typeof item === "string";
+            return {
+                ...p,
+                alt: local
+                    ? altFromFile(item, loc.shortName)
+                    : `${p.alt || "Tattoo"} by ${BRAND}, ${loc.shortName}, Goa`,
+                caption: local ? captionFromFile(item) : p.alt,
+            };
+        })
+        .filter(Boolean);
     const hero = work[0];
+    const localFront = data.fronts.nodes.find((n) => n.name === slug);
+    const front = loc.storefront
+        ? sanityImage(loc.storefront, { width: 640 })
+        : localFront && getImage(localFront.childImageSharp);
 
     const title = `${loc.name} | Tattoo Studio in ${loc.shortName}, South Goa`;
     const description = `${loc.tagline}. Custom fine-line, dot-work, black & grey and colour tattoos by ${BRAND} in ${loc.locality}, Goa. One of our three studios in Palolem & Agonda.`;
@@ -139,14 +176,19 @@ const LocationPage = ({ slug }) => {
                             </h1>
                             <span className="rule" />
                             <p className="lede">{loc.tagline}.</p>
+                            {loc.closed && (
+                                <p className="closedNotice" role="status">
+                                    {loc.closed}
+                                </p>
+                            )}
                             <div className="actions">
                                 <a href={WHATSAPP} target="_blank" rel="noreferrer">
                                     <button className="btn">
                                         <BsWhatsapp /> Book on WhatsApp
                                     </button>
                                 </a>
-                                <a href={`tel:${PHONE}`} className="textLink">
-                                    <BsTelephone /> {PHONE_DISPLAY}
+                                <a href={`tel:${(loc.phone || PHONE).replace(/\s/g, "")}`} className="textLink">
+                                    <BsTelephone /> {loc.phone || PHONE_DISPLAY}
                                 </a>
                             </div>
                         </div>
@@ -154,8 +196,9 @@ const LocationPage = ({ slug }) => {
                     {hero && (
                         <div className="photo">
                             <GatsbyImage
-                                image={getImage(hero.childImageSharp)}
-                                alt={altFromFile(hero.base, loc.shortName)}
+                                image={hero.image}
+                                alt={hero.alt}
+                                objectPosition={hero.position}
                                 className="photoImg"
                             />
                         </div>
@@ -206,8 +249,18 @@ const LocationPage = ({ slug }) => {
                                 <span>· {loc.google.count} reviews on Google</span>
                             </a>
                         )}
+                        <OpenStatus hours={hours[loc.slug]} long />
                         <h3 className="smallCaps">How to find us</h3>
                         <p>{loc.directions}</p>
+                        {front && (
+                            <figure className="storefront frame">
+                                <GatsbyImage
+                                    image={front}
+                                    alt={`${loc.name} storefront in ${loc.locality}`}
+                                />
+                                <figcaption>Look for this front</figcaption>
+                            </figure>
+                        )}
                         <div className="visitActions">
                             {loc.mapUrl && (
                                 <a href={loc.mapUrl} target="_blank" rel="noreferrer">
@@ -241,13 +294,10 @@ const LocationPage = ({ slug }) => {
                     <section className="locWork">
                         <SectionHead eyebrow="Real art · Real stories" title="Recent Work" />
                         <div className="grid">
-                            {work.slice(1).map((n) => (
-                                <figure className="card" key={n.base}>
-                                    <GatsbyImage
-                                        image={getImage(n.childImageSharp)}
-                                        alt={altFromFile(n.base, loc.shortName)}
-                                    />
-                                    <figcaption>{captionFromFile(n.base)}</figcaption>
+                            {work.slice(1).map((p) => (
+                                <figure className="card" key={p.key}>
+                                    <GatsbyImage image={p.image} alt={p.alt} objectPosition={p.position} />
+                                    {p.caption && <figcaption>{p.caption}</figcaption>}
                                 </figure>
                             ))}
                         </div>
@@ -261,13 +311,15 @@ const LocationPage = ({ slug }) => {
                 <section className="locArtists">
                     <SectionHead eyebrow="Meet the artists" title="Our Artists" />
                     <p className="lede narrow">
-                        Led by Prav – 14 years in fine-line, delicate dot-work
-                        and black & grey realism. Message us to check which
-                        artist is at {loc.shortName} on your dates.
+                        Led by {founder.name} – {years} years in fine-line,
+                        delicate dot-work and black & grey realism. Message us
+                        to check which artist is at {loc.shortName} on your
+                        dates.
                     </p>
                     <ArtistShowcase
                         photos={data.artists.nodes}
                         studio={loc.shortName}
+                        studioSlug={loc.slug}
                     />
                 </section>
 

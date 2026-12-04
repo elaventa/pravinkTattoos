@@ -281,6 +281,12 @@
             text-decoration: underline;
             text-underline-offset: 6px;
         }
+        &.hasPhoto .num {
+            z-index: 2;
+            color: $white;
+            opacity: 0.95;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+        }
         .cardPhoto {
             display: block;
             margin: -40px -36px 26px;

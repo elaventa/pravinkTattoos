@@ -1,4 +1,5 @@
 import React from "react";
+import { useSiteContent } from "../data/useSiteContent";
 
 // Highlights strip under the hero (from the client's sample design)
 const icon = {
@@ -13,11 +14,11 @@ const icon = {
     "aria-hidden": true,
 };
 
-const items = [
+const itemsFor = (years, studios) => [
     {
         label: (
             <>
-                <strong>14 Years</strong> of Experience
+                <strong>{years} Years</strong> of Experience
             </>
         ),
         svg: (
@@ -59,7 +60,7 @@ const items = [
     {
         label: (
             <>
-                <strong>3 Studios</strong> in South Goa
+                <strong>{studios} Studios</strong> in South Goa
             </>
         ),
         svg: (
@@ -71,7 +72,10 @@ const items = [
     },
 ];
 
-const StatsBar = () => (
+const StatsBar = () => {
+    const { years, locations } = useSiteContent();
+    const items = itemsFor(years, locations.length);
+    return (
     <section className="statsBar" aria-label="Why Prav Ink Tattoos">
         <ul className="inner">
             {items.map((it, i) => (
@@ -82,6 +86,7 @@ const StatsBar = () => (
             ))}
         </ul>
     </section>
-);
+    );
+};
 
 export default StatsBar;

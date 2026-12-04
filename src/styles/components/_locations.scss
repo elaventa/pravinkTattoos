@@ -466,6 +466,25 @@
                 margin-top: 5px;
             }
         }
+        .storefront {
+            margin: 6px 0 28px;
+            max-width: 340px;
+            transform: rotate(-1.2deg);
+            box-shadow: 0 14px 30px rgba(27, 27, 27, 0.12);
+            .gatsby-image-wrapper {
+                aspect-ratio: 4 / 5;
+                width: 100%;
+            }
+            figcaption {
+                margin-top: 8px;
+                font-family: $sans;
+                font-size: 11px;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: $muted;
+                text-align: center;
+            }
+        }
         .visitActions {
             display: flex;
             align-items: center;
@@ -590,4 +609,24 @@
     .btn {
         margin-top: 30px;
     }
+}
+
+// keep small labels small inside studio pages (page-wide paragraph size overrode them)
+.locationPage.poster p.eyebrow {
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+// Shown when a studio is marked "Temporarily closed" in the Studio
+.closedNotice {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 16px;
+    border: 1px solid #b4532a;
+    color: #8a3c1c;
+    background: rgba(180, 83, 42, 0.07);
+    font-family: $sans;
+    font-size: 13px;
+    letter-spacing: 0.04em;
 }

@@ -5,13 +5,22 @@
 // Addresses, map links and Google ratings come from each studio's Google listing.
 // Anything left as null is simply hidden on the site (nothing breaks).
 
+import siteData from "./siteData";
+
 export const SITE_URL = "https://pravinktattoo.com";
 export const BRAND = "Prav Ink Tattoos";
-export const PHONE = "+919921209571";
-export const PHONE_DISPLAY = "+91 99212 09571";
-export const EMAIL = "pravinkhavadiya@gmail.com";
-export const INSTAGRAM = "https://instagram.com/pravinktattoos";
-export const WHATSAPP = "https://wa.me/919921209571";
+// Contact details. Defaults below; the client can change them in Sanity
+// Studio (Site settings → Contact) – gatsby-node.js passes those in at build
+// time as __PRAV_CONTACT__.
+/* global __PRAV_CONTACT__ */
+const STUDIO_CONTACT = typeof __PRAV_CONTACT__ !== "undefined" ? __PRAV_CONTACT__ : {};
+export const PHONE = STUDIO_CONTACT.phone || "+919921209571";
+export const PHONE_DISPLAY = STUDIO_CONTACT.phoneDisplay || "+91 99212 09571";
+export const EMAIL = STUDIO_CONTACT.email || "pravinkhavadiya@gmail.com";
+export const INSTAGRAM = STUDIO_CONTACT.instagram || "https://instagram.com/pravinktattoos";
+export const WHATSAPP_NUMBER = STUDIO_CONTACT.whatsapp || "919921209571";
+export const WHATSAPP = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const INSTAGRAM_HANDLE = "@" + INSTAGRAM.replace(/\/+$/, "").split("/").pop();
 
 const locations = [
     {
@@ -104,43 +113,8 @@ const locations = [
     },
 ];
 
-// Artists shown on the studio pages (photos in src/images/artists).
-// TODO (client): add the names of the three artists in the posters
-// (artist-2, artist-3, artist-4). Until then they show as "Resident Artist".
-export const ARTISTS = [
-    {
-        file: "artist-prav.jpg",
-        name: "Prav",
-        role: "Founder · Lead Artist",
-        years: 14,
-        styles: "Fine line · Delicate dot work · Black & grey realism",
-        about: "Specialising in fine-line tattoos, delicate dot work and precise, elegant custom designs. Every detail is created with patience, balance and care.",
-    },
-    {
-        file: "artist-2.jpg",
-        name: null,
-        role: "Resident Artist",
-        years: null,
-        styles: "Custom tattoos · Fine line · Black & grey",
-        about: null,
-    },
-    {
-        file: "artist-3.jpg",
-        name: null,
-        role: "Resident Artist",
-        years: null,
-        styles: "Custom tattoos · Fine line · Black & grey · Spiritual",
-        about: null,
-    },
-    {
-        file: "artist-4.jpg",
-        name: null,
-        role: "Resident Artist",
-        years: null,
-        styles: "Custom tattoos · Fine line · Black & grey · Spiritual",
-        about: null,
-    },
-];
+// Artists now live in siteData.js (shared with gatsby-node.js)
+export const ARTISTS = siteData.ARTISTS;
 
 // Google reviews badge (Reviews section) – real numbers from Google Maps.
 // Update these now and then; set a value to null to hide that part of the badge.

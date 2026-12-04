@@ -3,12 +3,24 @@ import { Link, graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage, StaticImage, getImage } from "gatsby-plugin-image";
 import { BsArrowRight, BsWhatsapp } from "react-icons/bs";
 import { IoLocationOutline, IoNavigateOutline } from "react-icons/io5";
-import locations, { bookingUrl } from "../data/locations";
+import { bookingUrl } from "../data/locations";
+import { useSiteContent } from "../data/useSiteContent";
+import OpenStatus from "./OpenStatus";
+import { sanityImage, hotspotPosition } from "../utils/sanityImage";
 
 // Home-page section listing all three studios. Rendered on the server,
 // so search engines and AI crawlers can read it (unlike the JS-only slider).
 // Storefront photos: src/images/studio-fronts/<slug>.jpg (optional).
+// Where the sign sits in each (portrait) storefront photo, so the
+// landscape card crop keeps the signboard and the door in view.
+export const FRONT_FOCUS = {
+    palolem: "50% 33%",
+    "palolem-agonda": "50% 13%",
+    "agonda-beach": "50% 44%",
+};
+
 const Studios = () => {
+    const { locations, hours } = useSiteContent();
     const data = useStaticQuery(graphql`
         query StudioFronts {
             allFile(
@@ -56,19 +68,27 @@ const Studios = () => {
 
                 <div className="cards">
                     {locations.map((loc, i) => {
-                        const photo = fronts[loc.slug];
+                        // Storefront: uploaded in the Studio, else src/images/studio-fronts
+                        const photo = loc.storefront
+                            ? sanityImage(loc.storefront, { width: 700 })
+                            : fronts[loc.slug] && getImage(fronts[loc.slug]);
+                        const focus = loc.storefront
+                            ? hotspotPosition(loc.storefront, "50% 40%")
+                            : FRONT_FOCUS[loc.slug] || "50% 40%";
                         return (
-                            <article key={loc.slug} className="studioCard">
+                            <article key={loc.slug} className={`studioCard${photo ? " hasPhoto" : ""}`} data-studio={loc.slug}>
                                 {photo && (
                                     <Link to={`/${loc.slug}/`} className="cardPhoto" tabIndex={-1}>
                                         <GatsbyImage
-                                            image={getImage(photo)}
+                                            image={photo}
                                             alt={`${loc.name} storefront`}
+                                            objectPosition={focus}
                                         />
                                     </Link>
                                 )}
                                 <span className="num">0{i + 1}</span>
                                 <span className="eyebrow">{loc.badge}</span>
+                                <OpenStatus hours={hours[loc.slug]} />
                                 <h3>
                                     <Link to={`/${loc.slug}/`}>{loc.shortName}</Link>
                                 </h3>

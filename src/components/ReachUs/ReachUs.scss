@@ -61,7 +61,7 @@
             padding: 32px 22px;
         }
     }
-    form {
+    form:not(.bookingForm) {
         display: flex;
         flex-direction: column;
         gap: 26px;
@@ -108,5 +108,186 @@
     }
     .thanks .display {
         font-size: 40px;
+    }
+}
+
+// ---------- "Plan your tattoo" multi-step form ----------
+.bookingForm {
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(27, 27, 27, 0.3);
+        padding: 10px 0;
+        font-size: 16px;
+        font-family: $sans;
+        color: $ink;
+        resize: vertical;
+        &::placeholder {
+            color: #a7a39b;
+            font-weight: 300;
+        }
+        &:focus {
+            outline: none;
+            border-color: $ink;
+        }
+    }
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    .progress {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        span {
+            height: 2px;
+            background: rgba(27, 27, 27, 0.15);
+            transition: background 0.4s ease;
+            &.on {
+                background: $ink;
+            }
+        }
+    }
+    .stepCount {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: $muted;
+        margin-top: -6px;
+        .num {
+            font-size: 15px;
+            letter-spacing: 0;
+        }
+    }
+    fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+    legend {
+        font-family: $serif;
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+    .hint {
+        font-size: 13px;
+        color: $muted;
+        margin: -8px 0 14px;
+        font-weight: 300;
+    }
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .chip {
+        position: relative;
+        cursor: pointer;
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        span {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 10px 16px;
+            border: 1px solid rgba(27, 27, 27, 0.25);
+            font-size: 13px;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            small {
+                font-size: 10px;
+                letter-spacing: 0.08em;
+                color: $muted;
+                margin-top: 2px;
+            }
+        }
+        &:hover span {
+            border-color: $ink;
+        }
+        input:focus-visible + span {
+            outline: 2px solid $ink;
+            outline-offset: 2px;
+        }
+        &.on span {
+            background: $ink;
+            border-color: $ink;
+            color: $paper;
+            small {
+                color: #cfcac0;
+            }
+        }
+    }
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        span {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: $muted;
+        }
+    }
+    .formError {
+        font-size: 14px;
+        color: #9a3b2f;
+    }
+    .formNav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 6px;
+        .btn {
+            margin: 0;
+            align-self: auto;
+        }
+        button.textLink {
+            background: none;
+            border: none;
+            border-bottom: 1px solid currentColor;
+            padding: 0 0 4px;
+            cursor: pointer;
+        }
+    }
+    .waAlt {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: $ink-soft;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+.reachUsContainer .thanks {
+    .tick {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: $ink;
+        color: $paper;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+    .btn {
+        margin-top: 26px;
+    }
+    > .textLink {
+        display: flex;
+        width: fit-content;
+        margin-top: 22px;
+        background: none;
+        border: none;
+        cursor: pointer;
     }
 }

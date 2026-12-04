@@ -1,4 +1,5 @@
 import { scrollToHash } from "./src/utils/intro";
+import { trackContactClicks } from "./src/utils/track";
 
 // Marks the end of the first (server-rendered) page load, so the home page
 // knows whether it is hydrating or being opened by an in-site link.
@@ -38,6 +39,9 @@ const sweepImages = () =>
     document.querySelectorAll("img[data-main-image]").forEach(revealImage);
 
 export const onClientEntry = () => {
+    // count WhatsApp / call / directions taps (only if analytics is switched on)
+    trackContactClicks();
+
     // every image load anywhere on the page (capture phase, load doesn't bubble)
     document.addEventListener(
         "load",

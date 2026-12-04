@@ -49,10 +49,29 @@
             font-weight: 500;
             letter-spacing: 0.22em;
             text-transform: uppercase;
+            flex-wrap: wrap;
             .dash {
                 width: 28px;
                 height: 1px;
                 background: $ink;
+            }
+            .reviewMeta {
+                flex-basis: 100%;
+                padding-left: 40px;
+                margin-top: -4px;
+                font-size: 10.5px;
+                font-weight: 400;
+                letter-spacing: 0.14em;
+                color: $muted;
+            }
+        }
+        .reviewStars {
+            margin-top: 18px;
+            color: #e8a33d;
+            font-size: 15px;
+            letter-spacing: 0.12em;
+            .off {
+                color: rgba(27, 27, 27, 0.15);
             }
         }
     }

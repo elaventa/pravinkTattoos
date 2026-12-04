@@ -116,3 +116,35 @@
         }
     }
 }
+
+// Banner shown on its own while the slider loads
+.showcase .staticSlide {
+    height: 100%;
+}
+
+// Banner images as plain backgrounds: they show the moment they download,
+// instead of waiting for the JavaScript to start (much faster on phones).
+.showcase .branchSlide {
+    .decorBg {
+        display: block;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: left top;
+    }
+    .decorMountains.decorBg {
+        background-image: url("../images/decor/mountains.png");
+        aspect-ratio: 385 / 265;
+        height: auto;
+    }
+    .decorLeaves.decorBg {
+        background-image: url("../images/decor/leaves.png");
+        background-position: right bottom;
+        aspect-ratio: 300 / 420;
+        height: auto;
+    }
+    .photoBg {
+        position: absolute;
+        inset: 0;
+        background: url("../images/studio/stencil-placement.jpg") center 35% / cover no-repeat;
+    }
+}

@@ -1,71 +1,78 @@
 import React from "react";
-import { Link } from "gatsby";
-import { StaticImage } from "gatsby-plugin-image";
+import { Link, graphql, useStaticQuery } from "gatsby";
+import { GatsbyImage } from "gatsby-plugin-image";
 import { BsArrowRight } from "react-icons/bs";
+import { useSiteContent } from "../data/useSiteContent";
+import { resolvePhoto } from "../utils/sanityImage";
+import { BRAND } from "../data/locations";
 
-// "Tattoo Portfolio" – one tile per style, using the studio's real work.
-// The images are posters (text on the left, tattoo on the right), so each
-// tile is cropped towards the tattoo.
-const tile = (img, title) => ({ img, title });
+// "Tattoo Portfolio" – one tile per style (editable in Sanity: Tattoo styles).
+// The built-in photos are posters (text on the left, tattoo on the right), so
+// those tiles are cropped towards the tattoo; uploaded photos use their hotspot.
+const StylesPortfolio = () => {
+    const { styles } = useSiteContent();
+    const data = useStaticQuery(graphql`
+        query StyleTiles {
+            allFile(
+                filter: { sourceInstanceName: { eq: "images" }, relativeDirectory: { eq: "branch-work" } }
+            ) {
+                nodes {
+                    base
+                    childImageSharp {
+                        gatsbyImageData(width: 520, placeholder: BLURRED)
+                    }
+                }
+            }
+        }
+    `);
+    const byName = Object.fromEntries(data.allFile.nodes.map((n) => [n.base, n]));
 
-const styles = [
-    tile(
-        <StaticImage src="../images/branch-work/fine-line-hand-tattoo.jpg" alt="Fine line tattoo by Prav Ink Tattoos" objectPosition="72% 50%" className="tileImg" placeholder="blurred" />,
-        "Fine Line Tattoos"
-    ),
-    tile(
-        <StaticImage src="../images/branch-work/celestial-dotwork-tattoo.jpg" alt="Delicate dotwork tattoo by Prav Ink Tattoos" objectPosition="75% 50%" className="tileImg" placeholder="blurred" />,
-        "Delicate Dotwork"
-    ),
-    tile(
-        <StaticImage src="../images/branch-work/sacred-geometry-tattoo.jpg" alt="Mandala and sacred geometry tattoo by Prav Ink Tattoos" objectPosition="75% 50%" className="tileImg" placeholder="blurred" />,
-        "Mandala & Geometric"
-    ),
-    tile(
-        <StaticImage src="../images/branch-work/lord-shiva-tattoo.jpg" alt="Black and grey Lord Shiva tattoo by Prav Ink Tattoos" objectPosition="75% 50%" className="tileImg" placeholder="blurred" />,
-        "Black & Grey Tattoos"
-    ),
-    tile(
-        <StaticImage src="../images/branch-work/ganesha-fine-line-tattoo.jpg" alt="Spiritual Ganesha tattoo by Prav Ink Tattoos" objectPosition="75% 50%" className="tileImg" placeholder="blurred" />,
-        "Spiritual & Symbolic"
-    ),
-    tile(
-        <StaticImage src="../images/branch-work/ganesha-sleeve-tattoo.jpg" alt="Custom sleeve tattoo by Prav Ink Tattoos" objectPosition="72% 50%" className="tileImg" placeholder="blurred" />,
-        "Custom Tattoos"
-    ),
-];
-
-const StylesPortfolio = () => (
-    <section className="stylesPortfolio">
-        <div className="inner">
-            <header className="sectionHead withActions">
-                <div>
-                    <p className="eyebrow">Explore our work</p>
-                    <h2 className="display">
-                        Tattoo <em>Portfolio</em>
-                    </h2>
-                    <span className="rule" />
-                </div>
-                <Link to="/category" className="textLink">
-                    View full gallery <BsArrowRight />
-                </Link>
-            </header>
-
-            <ul className="tiles">
-                {styles.map((s, i) => (
-                    <li key={s.title}>
-                        <Link to="/category" className="tile">
-                            <div className="tileFrame">{s.img}</div>
-                            <span className="tileLabel">
-                                <span className="num">0{i + 1}</span>
-                                {s.title}
-                            </span>
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    </section>
-);
+    return (
+        <section id="portfolio" className="stylesPortfolio">
+            <div className="inner">
+                <header className="sectionHead withActions">
+                    <div>
+                        <p className="eyebrow">Explore our work</p>
+                        <h2 className="display">
+                            Tattoo <em>Portfolio</em>
+                        </h2>
+                        <span className="rule" />
+                    </div>
+                    <Link to="/category" className="textLink">
+                        View full gallery <BsArrowRight />
+                    </Link>
+                </header>
+                <ul className="tiles">
+                    {styles.map((s, i) => {
+                        const photo = resolvePhoto(s.tile || s.images[0], byName, {
+                            width: 520,
+                            position: s.tilePos || "72% 50%",
+                        });
+                        return (
+                            <li key={s.slug}>
+                                <Link to={`/tattoos/${s.slug}/`} className="tile">
+                                    <div className="tileFrame">
+                                        {photo && (
+                                            <GatsbyImage
+                                                image={photo.image}
+                                                alt={`${s.title} by ${BRAND}`}
+                                                objectPosition={photo.position}
+                                                className="tileImg"
+                                            />
+                                        )}
+                                    </div>
+                                    <span className="tileLabel">
+                                        <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                                        {s.title}
+                                    </span>
+                                </Link>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        </section>
+    );
+};
 
 export default StylesPortfolio;

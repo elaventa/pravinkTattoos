@@ -61,6 +61,109 @@
             font-size: 12px;
             white-space: nowrap;
         }
+        .phoneIcon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid $hair;
+            color: $ink;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+            &:hover {
+                border-color: $ink;
+            }
+        }
+
+        // ---- Dropdowns (Styles, Studios) ----
+        .hasMenu {
+            position: relative;
+        }
+        .caret {
+            width: 6px;
+            height: 6px;
+            margin-left: 2px;
+            border-right: 1px solid currentColor;
+            border-bottom: 1px solid currentColor;
+            transform: translateY(-3px) rotate(45deg);
+            transition: transform 0.3s ease;
+        }
+        .subMenu {
+            position: absolute;
+            top: calc(100% + 18px);
+            left: -26px;
+            min-width: 280px;
+            padding: 14px 0 10px;
+            background: $white;
+            border: 1px solid $hair;
+            box-shadow: 0 24px 50px -24px rgba(27, 27, 27, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+            z-index: 10;
+            // invisible bridge so the menu stays open while moving the mouse down
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: -20px;
+                height: 20px;
+            }
+            ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            a {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 18px;
+                padding: 10px 26px;
+                font-family: $serif;
+                font-size: 17px;
+                color: $ink;
+                white-space: nowrap;
+                transition: background 0.2s ease;
+                &:hover {
+                    background: $paper;
+                }
+                small {
+                    font-family: $sans;
+                    font-size: 9.5px;
+                    letter-spacing: 0.18em;
+                    text-transform: uppercase;
+                    color: $muted;
+                }
+            }
+            .subAll {
+                margin-top: 8px;
+                padding-top: 14px;
+                border-top: 1px solid $hair;
+                justify-content: flex-start;
+                gap: 8px;
+                font-family: $sans;
+                font-size: 11px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+            }
+        }
+        @media (min-width: 1001px) {
+            .hasMenu:hover .subMenu,
+            .hasMenu:focus-within .subMenu {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+            .hasMenu:hover .caret,
+            .hasMenu:focus-within .caret {
+                transform: translateY(0) rotate(225deg);
+            }
+        }
+
         .whatsappIcon {
             width: 34px;
             height: 34px;
@@ -85,8 +188,51 @@
             gap: 0;
             padding: 30px 8vw;
             animation: menuIn 0.45s ease;
+            overflow-y: auto;
             &.true {
                 display: flex;
+            }
+            // dropdown pages listed under their item
+            .caret {
+                display: none;
+            }
+            .subMenu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                min-width: 0;
+                padding: 6px 0 14px 34px;
+                background: none;
+                border: none;
+                box-shadow: none;
+                border-bottom: 1px solid $hair-light;
+                a {
+                    color: rgba(244, 241, 235, 0.82);
+                    font-size: 17px;
+                    padding: 7px 0;
+                    white-space: normal;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 2px;
+                    &:hover {
+                        background: none;
+                        color: $paper;
+                    }
+                    small {
+                        color: #a5a199;
+                        flex-shrink: 0;
+                        font-size: 8.5px;
+                        letter-spacing: 0.14em;
+                    }
+                }
+                .subAll {
+                    display: none;
+                }
+            }
+            .hasMenu .navItem {
+                border-bottom: none;
+                padding-bottom: 8px;
             }
             li {
                 width: 100%;
@@ -110,8 +256,9 @@
                 }
             }
             .navCtas {
-                margin: 36px 0 0;
-                .whatsappLink {
+                margin: 36px 0 30px;
+                .whatsappLink,
+                .phoneIcon {
                     display: none;
                 }
                 .callBtn {

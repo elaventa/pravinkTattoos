@@ -168,9 +168,12 @@
         }
         .stepBody {
             padding-top: 6px;
-            opacity: 0.45;
             transform: translateY(14px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
+            transition: transform 0.6s ease;
+            h3 {
+                color: $muted;
+                transition: color 0.6s ease;
+            }
         }
         .stepNum {
             font-size: 11px;
@@ -219,8 +222,10 @@
                 color: $paper;
             }
             .stepBody {
-                opacity: 1;
                 transform: none;
+                h3 {
+                    color: $ink;
+                }
             }
         }
         &.current .node {
