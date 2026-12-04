@@ -33,7 +33,7 @@ const isHydrating = () =>
 
 
 const IndexPage = ({ location }) => {
-    // Intro plays: on a fresh visit, and whenever the logo is clicked.
+    // Intro plays: every time the site is opened, and when the logo is clicked.
     // It is skipped when arriving via a link to a section (e.g. /#studios).
     const [hydrating] = useState(isHydrating);
     const [intro, setIntro] = useState(() =>
@@ -45,17 +45,11 @@ const IndexPage = ({ location }) => {
             const reduceMotion = window.matchMedia(
                 "(prefers-reduced-motion: reduce)"
             ).matches;
-            // Returning visitors (seen it in the last 7 days) get the short
-            // version: the cream screen simply lifts away.
-            let returning = false;
-            try {
-                const seen = Number(window.localStorage.getItem("pravIntroSeen") || 0);
-                returning = Date.now() - seen < 7 * 24 * 60 * 60 * 1000;
-                window.localStorage.setItem("pravIntroSeen", String(Date.now()));
-            } catch (e) {
-                /* private mode etc. – just play it */
-            }
-            if (location?.hash || reduceMotion || returning) setIntro(false);
+            // Plays every time the website is opened (client request) – but
+            // not when moving between pages, not when arriving at a section
+            // link like /#studios, and not for visitors who turned off motion.
+            // Visitors can tap to skip it.
+            if (location?.hash || reduceMotion) setIntro(false);
         }
 
         const replay = () => {
