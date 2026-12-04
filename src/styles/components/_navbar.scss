@@ -1,193 +1,355 @@
 .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 0px 96px;
-    border-bottom: 1px solid #121214;
-    height: 10vh;
-
-    @media (max-width: 1300px) {
-        padding: 0 50px;
-    }
+    height: 84px;
+    padding: 0 4vw;
+    background: rgba(244, 241, 235, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid $hair;
     @media (max-width: 1000px) {
-        padding: 0 20px;
+        height: 72px;
+        padding: 0 5vw;
     }
-
 
     .navItems {
         list-style: none;
         display: flex;
         align-items: center;
-        gap: 50px;
-        @media (max-width: 1000px) {
-            animation: 1s slide normal;
-            opacity: 0;
-            flex-direction: column;
-            background-color: #000;
-            position: absolute;
-            width: 100%;
-            left: 0;
-            top: 10vh;
-            z-index: 9;
-            height: 90vh;
-            padding-top: 80px;
-            display: none;
+        gap: 42px;
+        @media (max-width: 1250px) {
+            gap: 26px;
         }
-        &.true{
-            opacity: 1;
+
+        .navItem {
             display: flex;
-        }
-        a {
-            color: #000;
-            text-decoration: none;
-            cursor: pointer;
-            @media (max-width: 1000px) {
-                color: #fff;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: $ink;
+            padding: 6px 0;
+            white-space: nowrap;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+            .num {
+                font-size: 13px;
+                letter-spacing: 0;
+                text-transform: none;
+                @media (max-width: 1250px) {
+                    display: none;
+                }
             }
             &:hover {
-                color: #888781;
-            }
-            .navItem {
-                font-family: "Barlow";
-                font-weight: 500;
-                font-size: 20px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .callBtn {
-                list-style: none;
-                background-color: #121214;
-                padding: 15px 30px;
-                color: #fff;
-                border-radius: 37px;
-                font-size: 18px;
-                transition: background-color 1s ease;
-                &:hover {
-                    background-color: #888781;
-                }
-                @media (max-width: 1000px) {
-                    background-color: #fff;
-                    color: #000;
-                }
-                &:has(.whatsappIcon) {
-                    background-color: transparent;
-                    padding: 0;
-                    &:hover {
-                        background-color: transparent;
-                    }
-                }
-                .whatsappIcon {
-                    width: 42px;
-                    height: 42px;
-                    object-fit: contain;
-                }
-                @media (max-width: 1000px) {
-                    .whatsappIcon {
-                        width: 38px;
-                        height: 38px;
-                    }
-                }
+                border-color: $ink;
             }
         }
-    }
-    .mobileNav {
-        display: flex;
-        gap: 18px;
-        align-items: center;
-        display: none;
-        @media (max-width: 1000px) {
+        .navCtas {
             display: flex;
-            gap: 12px;
+            align-items: center;
+            gap: 20px;
+            margin-left: 6px;
         }
-        .call {
+        .callBtn {
+            padding: 13px 22px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .phoneIcon {
             width: 40px;
             height: 40px;
-            border: 1px solid #000;
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            .icon {
-                font-size: 20px;
-                padding: 10px;
+            border: 1px solid $hair;
+            color: $ink;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+            &:hover {
+                border-color: $ink;
             }
         }
-        a:has(.whatsappIcon) {
-            .callBtn {
-                background-color: transparent;
+
+        // ---- Dropdowns (Styles, Studios) ----
+        .hasMenu {
+            position: relative;
+        }
+        .caret {
+            width: 6px;
+            height: 6px;
+            margin-left: 2px;
+            border-right: 1px solid currentColor;
+            border-bottom: 1px solid currentColor;
+            transform: translateY(-3px) rotate(45deg);
+            transition: transform 0.3s ease;
+        }
+        .subMenu {
+            position: absolute;
+            top: calc(100% + 18px);
+            left: -26px;
+            min-width: 280px;
+            padding: 14px 0 10px;
+            background: $white;
+            border: 1px solid $hair;
+            box-shadow: 0 24px 50px -24px rgba(27, 27, 27, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+            z-index: 10;
+            // invisible bridge so the menu stays open while moving the mouse down
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: -20px;
+                height: 20px;
+            }
+            ul {
+                list-style: none;
+                margin: 0;
                 padding: 0;
-                width: 40px;
-                height: 40px;
+            }
+            a {
                 display: flex;
-                align-items: center;
-                justify-content: center;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 18px;
+                padding: 10px 26px;
+                font-family: $serif;
+                font-size: 17px;
+                color: $ink;
+                white-space: nowrap;
+                transition: background 0.2s ease;
+                &:hover {
+                    background: $paper;
+                }
+                small {
+                    font-family: $sans;
+                    font-size: 9.5px;
+                    letter-spacing: 0.18em;
+                    text-transform: uppercase;
+                    color: $muted;
+                }
+            }
+            .subAll {
+                margin-top: 8px;
+                padding-top: 14px;
+                border-top: 1px solid $hair;
+                justify-content: flex-start;
+                gap: 8px;
+                font-family: $sans;
+                font-size: 11px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
             }
         }
-        .whatsappIcon {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-        }
-        .hamburger {
-           
-            span {
-                display: block;
-                width: 33px;
-                height: 4px;
-                margin-bottom: 5px;
-                position: relative;
-
-                background: #000;
-                border-radius: 3px;
-
-                z-index: 1;
-
-                transform-origin: 4px 0px;
-
-                transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1),
-                    background 0.5s cubic-bezier(0.77, 0.2, 0.05, 1), opacity 0.55s ease;
-            }
-
-            &:first-child {
-                transform-origin: 0% 0%;
-            }
-
-            &:nth-last-child(2) {
-                transform-origin: 0% 100%;
-            }
-
-        }
-        
-
-        .true {
-            span {
+        @media (min-width: 1001px) {
+            .hasMenu:hover .subMenu,
+            .hasMenu:focus-within .subMenu {
                 opacity: 1;
-                transform: rotate(45deg) translate(-10px, -12px);
-                background: #fff;
+                visibility: visible;
+                transform: none;
             }
-            span:nth-last-child(3) {
-                opacity: 0;
-                transform: rotate(0deg) scale(0.2, 0.2);
+            .hasMenu:hover .caret,
+            .hasMenu:focus-within .caret {
+                transform: translateY(0) rotate(225deg);
             }
-            span:nth-last-child(2) {
-                transform: rotate(-45deg) translate(-7px, 6px);
+        }
+
+        .whatsappIcon {
+            width: 34px;
+            height: 34px;
+            transition: transform 0.3s ease;
+            &:hover {
+                transform: scale(1.08);
+            }
+        }
+
+        // Mobile: full-screen ink menu with big serif links
+        @media (max-width: 1000px) {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 72px);
+            background: $ink;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 0;
+            padding: 30px 8vw;
+            animation: menuIn 0.45s ease;
+            overflow-y: auto;
+            &.true {
+                display: flex;
+            }
+            // dropdown pages listed under their item
+            .caret {
+                display: none;
+            }
+            .subMenu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                min-width: 0;
+                padding: 6px 0 14px 34px;
+                background: none;
+                border: none;
+                box-shadow: none;
+                border-bottom: 1px solid $hair-light;
+                a {
+                    color: rgba(244, 241, 235, 0.82);
+                    font-size: 17px;
+                    padding: 7px 0;
+                    white-space: normal;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 2px;
+                    &:hover {
+                        background: none;
+                        color: $paper;
+                    }
+                    small {
+                        color: #a5a199;
+                        flex-shrink: 0;
+                        font-size: 8.5px;
+                        letter-spacing: 0.14em;
+                    }
+                }
+                .subAll {
+                    display: none;
+                }
+            }
+            .hasMenu .navItem {
+                border-bottom: none;
+                padding-bottom: 8px;
+            }
+            li {
+                width: 100%;
+            }
+            .navItem {
+                color: $paper;
+                font-family: $serif;
+                font-size: 34px;
+                font-weight: 400;
+                letter-spacing: 0;
+                text-transform: none;
+                padding: 18px 0;
+                border-bottom: 1px solid $hair-light;
+                gap: 18px;
+                .num {
+                    font-size: 16px;
+                    color: #a5a199;
+                }
+                &:hover {
+                    border-color: $hair-light;
+                }
+            }
+            .navCtas {
+                margin: 36px 0 30px;
+                .whatsappLink,
+                .phoneIcon {
+                    display: none;
+                }
+                .callBtn {
+                    background: $paper;
+                    color: $ink;
+                    border-color: $paper;
+                }
             }
         }
     }
 
-    &.true{
-        background-color: #000 !important;
-        .navItems {
-            a[href*="wa.me"] {
-                display: none !important;
-                visibility: hidden !important;
-                pointer-events: none !important;
-                position: absolute !important;
-                left: -9999px !important;
+    .mobileNav {
+        display: none;
+        align-items: center;
+        gap: 14px;
+        @media (max-width: 1000px) {
+            display: flex;
+        }
+        .whatsappLink {
+            display: flex;
+        }
+        .whatsappIcon {
+            width: 34px;
+            height: 34px;
+        }
+        .call {
+            width: 38px;
+            height: 38px;
+            border: 1px solid $ink;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $ink;
+            .icon {
+                font-size: 16px;
             }
         }
+        .hamburger {
+            width: 38px;
+            height: 38px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 7px;
+            span {
+                display: block;
+                width: 30px;
+                height: 1.5px;
+                background: $ink;
+                transition: transform 0.4s ease, background 0.4s ease;
+            }
+            &.true {
+                span:first-child {
+                    transform: translateY(4.25px) rotate(45deg);
+                }
+                span:last-child {
+                    transform: translateY(-4.25px) rotate(-45deg);
+                }
+            }
+        }
+    }
+
+    // Menu open: whole bar turns ink
+    &.true {
+        background: $ink;
+        border-color: $hair-light;
+        .mobileNav {
+            .call {
+                border-color: $paper;
+                color: $paper;
+            }
+            .hamburger span {
+                background: $paper;
+            }
+            .whatsappLink {
+                visibility: hidden;
+            }
+        }
+    }
+}
+
+@keyframes menuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }

@@ -1,0 +1,727 @@
+// FAQ, aftercare page, gallery lightbox, style pages, artist pages, reels,
+// cover-up slider.
+
+// ---------- FAQ ----------
+.faqSection {
+    @include section-pad;
+    .inner {
+        @include wrap;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 80px;
+        @media (max-width: 950px) {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+    .faqHead {
+        align-self: start;
+        position: sticky;
+        top: 120px;
+        @media (max-width: 950px) {
+            position: static;
+        }
+        .display {
+            font-size: 50px;
+            margin-top: 14px;
+            @media (max-width: 768px) {
+                font-size: 36px;
+            }
+        }
+        .lede {
+            margin-bottom: 26px;
+        }
+    }
+    .faqList {
+        list-style: none;
+        border-top: 1px solid $hair;
+        li {
+            border-bottom: 1px solid $hair;
+        }
+        h3 {
+            margin: 0;
+            font-size: inherit;
+        }
+        button {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 40px 1fr 28px;
+            align-items: center;
+            gap: 10px;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            color: $ink;
+            .num {
+                font-size: 18px;
+            }
+            .q {
+                font-family: $serif;
+                font-size: 22px;
+                line-height: 1.35;
+                @media (max-width: 600px) {
+                    font-size: 19px;
+                }
+            }
+            .icon {
+                font-size: 26px;
+                transition: transform 0.35s ease;
+            }
+        }
+        li.open .icon {
+            transform: rotate(45deg);
+        }
+        .answer {
+            padding: 0 40px 26px 50px;
+            animation: faqIn 0.35s ease;
+            @media (max-width: 600px) {
+                padding: 0 0 22px 50px;
+            }
+            p {
+                font-size: 15px;
+                line-height: 1.8;
+                font-weight: 300;
+                color: $ink-soft;
+            }
+        }
+    }
+}
+@keyframes faqIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// ---------- Aftercare page ----------
+.aftercarePage {
+    @include wrap;
+    max-width: 900px;
+    padding: 90px 0 110px;
+    .acHero {
+        .display {
+            font-size: clamp(48px, 7vw, 90px);
+            margin-top: 14px;
+        }
+        .printBtn {
+            margin-top: 26px;
+        }
+    }
+    .phases {
+        list-style: none;
+        margin-top: 70px;
+        border-top: 1px solid $hair;
+    }
+    .phase {
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        gap: 10px;
+        padding: 36px 0;
+        border-bottom: 1px solid $hair;
+        > .num {
+            font-size: 36px;
+            line-height: 1;
+        }
+        h2 {
+            font-size: 30px;
+            margin: 8px 0 14px;
+        }
+        ul {
+            padding-left: 18px;
+            li {
+                font-size: 15px;
+                line-height: 1.8;
+                font-weight: 300;
+                color: $ink-soft;
+                margin: 4px 0;
+            }
+        }
+    }
+    .avoid {
+        margin-top: 70px;
+        @include paper-card;
+        padding: 46px 42px;
+        .display {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style: none;
+            li {
+                padding: 12px 0;
+                border-bottom: 1px solid $hair;
+                font-size: 15px;
+                &::before {
+                    content: "✕";
+                    margin-right: 14px;
+                    color: #9a3b2f;
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+    .warning {
+        margin-top: 40px;
+        padding: 26px 28px;
+        border-left: 2px solid #9a3b2f;
+        background: rgba(154, 59, 47, 0.05);
+        h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.75;
+        }
+    }
+    .acCta {
+        margin-top: 60px;
+        text-align: center;
+        .actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 26px;
+            margin-top: 20px;
+        }
+    }
+    @media (max-width: 600px) {
+        padding: 60px 0 80px;
+        .phase {
+            grid-template-columns: 46px 1fr;
+            > .num {
+                font-size: 26px;
+            }
+        }
+        .avoid {
+            padding: 32px 24px;
+        }
+    }
+}
+
+@media print {
+    .navbar,
+    .footer,
+    .bookingBar,
+    .floating-social,
+    .acCta,
+    .printBtn,
+    .introScreen {
+        display: none !important;
+    }
+    body {
+        background: #fff;
+        padding: 0 !important;
+    }
+    .aftercarePage {
+        padding: 0;
+        width: 100%;
+    }
+}
+
+// ---------- Gallery cards + lightbox ----------
+.categoryGallery {
+    .galleryHead .lede {
+        margin: 18px auto 0;
+        font-size: 15px;
+    }
+    .galleryCard {
+        position: relative;
+        display: block;
+        width: 100%;
+        cursor: zoom-in;
+        text-align: left;
+        .zoom {
+            position: absolute;
+            right: 18px;
+            bottom: 18px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 241, 235, 0.92);
+            color: $ink;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        &:hover .zoom,
+        &:focus-visible .zoom {
+            opacity: 1;
+        }
+    }
+    .emptyNote {
+        text-align: center;
+        color: $muted;
+        padding: 40px 0;
+    }
+}
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(18, 18, 18, 0.985);
+    color: $paper;
+    display: flex;
+    flex-direction: column;
+    animation: sheetFade 0.25s ease;
+    .lbTop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 4vw;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #cfcac0;
+        .num {
+            font-family: $serif;
+            font-style: italic;
+            font-size: 18px;
+            color: $paper;
+            letter-spacing: 0;
+        }
+    }
+    .lbClose {
+        width: 44px;
+        height: 44px;
+        border: 1px solid $hair-light;
+        background: none;
+        color: $paper;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .lbStage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 90px;
+        @media (max-width: 768px) {
+            padding: 0 12px;
+        }
+        .lbImg {
+            width: 100%;
+            height: 100%;
+            animation: sheetFade 0.3s ease;
+        }
+    }
+    .lbNav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 54px;
+        height: 54px;
+        border: 1px solid $hair-light;
+        background: rgba(18, 18, 18, 0.5);
+        color: $paper;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        &.prev {
+            left: 20px;
+        }
+        &.next {
+            right: 20px;
+        }
+        @media (max-width: 768px) {
+            display: none; // swipe instead
+        }
+    }
+    .lbBottom {
+        display: flex;
+        justify-content: center;
+        padding: 18px 4vw calc(22px + env(safe-area-inset-bottom));
+    }
+}
+
+// ---------- Style pages ----------
+.stylePage {
+    @include wrap;
+    padding: 80px 0 40px;
+    .crumbs {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: $muted;
+        a {
+            border-bottom: 1px solid transparent;
+            &:hover {
+                border-color: $muted;
+            }
+        }
+        span {
+            margin: 0 6px;
+        }
+    }
+    .spHero {
+        max-width: 760px;
+        .display {
+            font-size: clamp(44px, 6.5vw, 86px);
+            margin-top: 22px;
+        }
+        .lede {
+            margin-bottom: 14px;
+        }
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 26px;
+            margin-top: 26px;
+        }
+    }
+    .spWork {
+        margin: 70px 0 90px;
+    }
+    .spGood {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 60px;
+        margin-bottom: 90px;
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .display {
+            font-size: 46px;
+            margin-top: 12px;
+        }
+        ul {
+            list-style: none;
+            border-top: 1px solid $hair;
+            li {
+                padding: 18px 0;
+                border-bottom: 1px solid $hair;
+                font-family: $serif;
+                font-size: 22px;
+                .num {
+                    font-size: 16px;
+                    margin-right: 14px;
+                }
+            }
+        }
+    }
+    .spStudios {
+        margin-bottom: 40px;
+        .display {
+            font-size: 42px;
+            margin-top: 12px;
+        }
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            @media (max-width: 900px) {
+                grid-template-columns: 1fr;
+            }
+        }
+        a {
+            @include paper-card;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 28px 26px;
+            color: $ink;
+            .name {
+                font-family: $serif;
+                font-size: 24px;
+            }
+            .tag {
+                font-size: 10px;
+                font-weight: 500;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: $muted;
+            }
+            svg {
+                margin-top: 10px;
+            }
+        }
+    }
+}
+.spGrid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    @media (max-width: 900px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    button.frame {
+        display: block;
+        width: 100%;
+        cursor: zoom-in;
+    }
+    .spImg {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+    }
+}
+.spOthers {
+    @include wrap;
+    padding: 0 0 100px;
+    ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+    a {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid rgba(27, 27, 27, 0.25);
+        font-size: 13px;
+        transition: background 0.25s ease, color 0.25s ease;
+        &:hover {
+            background: $ink;
+            color: $paper;
+        }
+    }
+}
+
+// ---------- Artist pages ----------
+.artistPage {
+    @include wrap;
+    padding: 80px 0 60px;
+    .apHero {
+        display: grid;
+        grid-template-columns: 0.8fr 1fr;
+        gap: 70px;
+        align-items: center;
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+    .apPhoto {
+        max-width: 460px;
+    }
+    .display {
+        font-size: clamp(56px, 8vw, 110px);
+        margin-top: 12px;
+    }
+    .styles {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        line-height: 1.9;
+        text-transform: uppercase;
+    }
+    .years {
+        margin: 16px 0;
+        font-family: $serif;
+        font-size: 18px;
+        strong {
+            font-size: 36px;
+            font-weight: 500;
+            margin-right: 4px;
+        }
+    }
+    .actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 26px;
+        margin-top: 28px;
+    }
+    .apWork {
+        margin-top: 90px;
+        .spGrid {
+            margin-top: 20px;
+        }
+    }
+    + .footer,
+    .spOthers {
+        margin-top: 80px;
+    }
+}
+.artistShowcase .artistPageLink {
+    margin-top: 16px;
+    align-self: flex-start;
+}
+
+// ---------- Reels ----------
+.reels {
+    @include section-pad;
+    .inner {
+        @include wrap;
+    }
+    .reelTrack {
+        list-style: none;
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 0 max(8vw, calc((100vw - #{$wrap}) / 2)) 10px;
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        li {
+            flex: 0 0 auto;
+            width: 270px;
+            scroll-snap-align: start;
+            @media (max-width: 600px) {
+                width: 70vw;
+            }
+        }
+        video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            background: $ink;
+        }
+    }
+}
+
+// ---------- Cover-ups before/after ----------
+.coverUps {
+    @include section-pad;
+    background: $paper-deep;
+    border-top: 1px solid $hair;
+    .inner {
+        @include wrap;
+    }
+    @media (max-width: 600px) {
+        .sectionHead.withActions {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+    .compareGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+        @media (min-width: 1000px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    .compareStage {
+        position: relative;
+        overflow: hidden;
+        .cImg {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+        }
+        .after {
+            position: absolute;
+            inset: 0;
+        }
+        .handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            margin-left: -1px;
+            background: $paper;
+            pointer-events: none;
+            span {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 40px;
+                height: 40px;
+                margin: -20px 0 0 -20px;
+                border-radius: 50%;
+                background: $paper;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+                &::before {
+                    content: "‹ ›";
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 16px;
+                    color: $ink;
+                }
+            }
+        }
+        .tagB,
+        .tagA {
+            position: absolute;
+            top: 14px;
+            padding: 5px 10px;
+            background: rgba(27, 27, 27, 0.7);
+            color: $paper;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+        .tagB {
+            left: 14px;
+        }
+        .tagA {
+            right: 14px;
+        }
+        input[type="range"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: ew-resize;
+            margin: 0;
+        }
+    }
+}
+
+// Photos uploaded in Sanity Studio can be smaller than their grid cell –
+// let them fill it like the built-in ones.
+.locWork .card,
+.spGrid li,
+.tileFrame,
+.artistPhoto,
+.apPhoto,
+.teamCard .frame,
+.compareStage,
+.storefront,
+.cardPhoto {
+    .gatsby-image-wrapper-constrained {
+        display: block;
+        max-width: none;
+        width: 100%;
+    }
+    .gatsby-image-wrapper-constrained > div[style*="max-width"] {
+        max-width: none !important;
+    }
+}
+
+// Cover-up shown as a video (no "before" photo)
+.coverUps .coverVideo {
+    margin: 0;
+    video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        background: $ink;
+    }
+    figcaption {
+        padding: 12px 4px 2px;
+        font-family: $serif;
+        font-size: 17px;
+        color: $ink;
+    }
+}

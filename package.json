@@ -15,7 +15,6 @@
     "clean": "gatsby clean"
   },
   "dependencies": {
-    "@formspree/react": "^2.4.1",
     "@sanity/client": "^7.11.2",
     "framer-motion": "^12.23.22",
     "gatsby": "^5.3.3",

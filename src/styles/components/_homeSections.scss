@@ -1,0 +1,452 @@
+// Home sections from the client's sample: highlights bar, style portfolio,
+// founder, studio cards with actions, Google reviews badge.
+
+// ---------- Highlights bar ----------
+.statsBar {
+    background: $white;
+    border-bottom: 1px solid $hair;
+    .inner {
+        @include wrap;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        @media (max-width: 1000px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        @media (max-width: 600px) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 26px 12px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        line-height: 1.5;
+        text-transform: uppercase;
+        color: $ink-soft;
+        & + li {
+            border-left: 1px solid $hair;
+        }
+        svg {
+            flex-shrink: 0;
+            color: $ink;
+        }
+        strong {
+            font-weight: 600;
+            color: $ink;
+        }
+        @media (max-width: 1000px) {
+            padding: 20px 10px;
+            &:nth-child(4) {
+                border-left: none;
+            }
+            &:nth-child(n + 4) {
+                border-top: 1px solid $hair;
+            }
+        }
+        @media (max-width: 600px) {
+            justify-content: flex-start;
+            font-size: 10px;
+            gap: 10px;
+            border-left: none !important;
+            border-top: 1px solid $hair;
+            &:nth-child(-n + 2) {
+                border-top: none;
+            }
+            &:nth-child(even) {
+                border-left: 1px solid $hair !important;
+            }
+            &:last-child {
+                grid-column: 1 / -1;
+                justify-content: center;
+            }
+            svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    }
+}
+
+// ---------- Tattoo portfolio by style ----------
+.stylesPortfolio {
+    @include section-pad;
+    .inner {
+        @include wrap;
+    }
+    @media (max-width: 600px) {
+        .sectionHead.withActions {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+    .tiles {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+        @media (max-width: 1000px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        @media (max-width: 600px) {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+    }
+    .tile {
+        display: block;
+        color: $ink;
+    }
+    .tileFrame {
+        @include paper-card;
+        padding: 8px;
+        &::before,
+        &::after {
+            display: none;
+        }
+        .tileImg {
+            aspect-ratio: 3 / 4;
+            width: 100%;
+        }
+        // posters have text on the left: zoom towards the tattoo
+        img {
+            transform: scale(1.7);
+            transform-origin: 94% 52%;
+            transition: transform 0.8s ease;
+        }
+    }
+    .tile:hover .tileFrame img {
+        transform: scale(1.82);
+    }
+    .tileLabel {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-top: 14px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        line-height: 1.5;
+        text-transform: uppercase;
+        .num {
+            font-size: 15px;
+            letter-spacing: 0;
+        }
+    }
+}
+
+// ---------- Meet the founder ----------
+.founder {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    min-height: 600px;
+    background: $paper-deep;
+    border-top: 1px solid $hair;
+    border-bottom: 1px solid $hair;
+    // keep photo + text within the site's content width on wide screens
+    padding: 0 max(2vw, calc((100% - 1240px) / 2));
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+    // The founder's photo as a framed print pinned to the poster (white
+    // border, slight tilt, a strip of tape) – on every screen size
+    .photo {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 40px;
+        @media (max-width: 900px) {
+            padding: 64px 0 8px;
+        }
+        .photoImg {
+            position: relative;
+            width: min(30vw, 400px);
+            aspect-ratio: 4 / 5;
+            border: 12px solid $white;
+            outline: 1px solid $hair;
+            box-shadow: 0 30px 60px -28px rgba(27, 27, 27, 0.5);
+            transform: rotate(-2.5deg);
+            @media (max-width: 900px) {
+                width: min(62vw, 300px);
+                border-width: 10px;
+                box-shadow: 0 22px 40px -18px rgba(27, 27, 27, 0.45);
+            }
+        }
+        // strip of tape holding the print
+        &::before {
+            content: "";
+            position: absolute;
+            top: calc(50% - min(30vw, 400px) * 0.625 - 14px);
+            left: 50%;
+            z-index: 2;
+            width: 110px;
+            height: 30px;
+            margin-left: -55px;
+            background: rgba(244, 241, 235, 0.75);
+            border: 1px solid rgba(27, 27, 27, 0.06);
+            transform: rotate(-6deg);
+            box-shadow: 0 1px 3px rgba(27, 27, 27, 0.12);
+            @media (max-width: 900px) {
+                top: 52px;
+                width: 92px;
+                height: 26px;
+                margin-left: -46px;
+            }
+        }
+    }
+    .paper {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        padding: 90px 4vw 90px 3vw;
+        @media (max-width: 900px) {
+            padding: 34px 7vw 80px;
+            .text {
+                margin: 0 auto;
+                text-align: center;
+            }
+            .actions {
+                justify-content: center;
+            }
+        }
+    }
+    .lotus {
+        position: absolute;
+        right: -40px;
+        bottom: -10px;
+        width: 380px;
+        color: rgba(27, 27, 27, 0.2);
+        @media (max-width: 900px) {
+            width: 240px;
+            right: -50px;
+        }
+    }
+    .text {
+        position: relative;
+        z-index: 1;
+        max-width: 480px;
+    }
+    .display {
+        font-size: clamp(64px, 8vw, 110px);
+        letter-spacing: 0.04em;
+        margin-top: 10px;
+    }
+    .role {
+        font-family: $serif;
+        font-style: italic;
+        font-size: 22px;
+        margin-top: 6px;
+    }
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 22px 0 24px;
+        padding: 9px 16px;
+        border: 1px solid $ink;
+        border-radius: 40px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: $ink;
+        }
+    }
+    .signature {
+        font-family: $script;
+        font-size: 84px;
+        line-height: 1;
+        margin: 18px 0 6px;
+        color: $ink;
+    }
+    .actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 26px;
+        margin-top: 18px;
+    }
+}
+
+// ---------- Studio cards: address, directions, booking ----------
+.studios.poster {
+    .studioCard {
+        // cards hold buttons now, so no full-card ink flip – just a lift
+        &:hover {
+            background: linear-gradient(160deg, #fcfaf6 0%, #f2ede4 100%);
+            color: $ink;
+            &::before {
+                border-color: rgba(27, 27, 27, 0.08);
+            }
+            &::after {
+                filter: none;
+                opacity: 0.16;
+            }
+            h3,
+            .go {
+                color: $ink;
+            }
+            p {
+                color: $ink-soft;
+            }
+            .num,
+            .eyebrow {
+                color: $muted;
+            }
+            .rule {
+                color: $ink;
+            }
+        }
+        h3 a:hover {
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+        &.hasPhoto .num {
+            z-index: 2;
+            color: $white;
+            opacity: 0.95;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+        }
+        .cardPhoto {
+            display: block;
+            margin: -40px -36px 26px;
+            .gatsby-image-wrapper {
+                aspect-ratio: 16 / 10;
+                width: 100%;
+            }
+        }
+        .where {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: $ink;
+            svg {
+                flex-shrink: 0;
+                margin-top: 3px;
+            }
+        }
+        .cardActions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 22px;
+            .miniBtn {
+                justify-content: center;
+                padding: 12px 6px;
+                letter-spacing: 0.08em;
+                white-space: nowrap;
+            }
+            @media (max-width: 1200px) and (min-width: 951px) {
+                grid-template-columns: 1fr;
+            }
+        }
+        .go {
+            padding-top: 20px;
+        }
+    }
+}
+.miniBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid $ink;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $ink;
+    background: transparent;
+    transition: background 0.3s ease, color 0.3s ease;
+    &:hover,
+    &.solid {
+        background: $ink;
+        color: $paper;
+    }
+    &.solid:hover {
+        background: #3a3936;
+    }
+}
+
+// ---------- Google reviews badge ----------
+.googleBadge {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: -10px 0 34px;
+    padding: 12px 18px;
+    background: $white;
+    border: 1px solid $hair;
+    color: $ink;
+    .score {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: $serif;
+        font-size: 24px;
+    }
+    .stars {
+        color: #e0a526;
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+    .count {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: $muted;
+    }
+    .read {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        border-bottom: 1px solid $ink;
+    }
+}
+
+// Per-studio Google rating (studio cards + studio pages)
+.googleRating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: $ink;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+    .stars {
+        color: #e0a526;
+        font-size: 14px;
+    }
+    strong {
+        font-family: $serif;
+        font-size: 16px;
+        font-weight: 500;
+    }
+    span:last-child {
+        color: $muted;
+    }
+    &:hover {
+        border-color: $ink;
+    }
+}
