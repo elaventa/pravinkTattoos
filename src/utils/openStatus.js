@@ -63,5 +63,8 @@ export const hoursRows = (hours) => {
         if (last && last.text === text) last.to = label;
         else rows.push({ from: label, to: null, text });
     });
+    if (rows.length === 1 && rows[0].from === "Mon" && rows[0].to === "Sun") {
+        return [["Every day", rows[0].text]];
+    }
     return rows.map((r) => [r.to ? `${r.from} – ${r.to}` : r.from, r.text]);
 };

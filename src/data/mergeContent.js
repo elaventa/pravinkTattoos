@@ -45,6 +45,8 @@ const mergeStudios = (studios, overrides = []) =>
         // tattoo photos uploaded for this studio replace the built-in ones
         const photos = (o.photos || []).filter((p) => p && p.asset);
         if (photos.length) merged.work = photos;
+        // "Inside the studio" photos (Sanity only)
+        merged.interior = (o.interior || []).filter((p) => p && p.asset);
         if (filled(o.googleRating) || filled(o.googleCount)) {
             merged.google = {
                 ...(s.google || {}),
@@ -59,15 +61,31 @@ const mergeStudios = (studios, overrides = []) =>
         return merged;
     });
 
+// "10:30 am" -> 10.5, "11:20 pm" -> 23.33, "22:30" -> 22.5 (null if unreadable)
+const parseTime = (v) => {
+    if (typeof v === "number") return v;
+    const m = String(v || "").trim().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?$/i);
+    if (!m) return null;
+    let h = Number(m[1]) % (m[3] ? 12 : 24 + 1);
+    if (m[3] && m[3].toLowerCase() === "pm") h += 12;
+    return h + Number(m[2] || 0) / 60;
+};
+
 const mergeHours = (hours, overrides = []) => {
     const out = { ...hours };
     (overrides || []).forEach((o) => {
         if (!o || !o.slug) return;
+        // the time fields ("10:30 am") win over the older whole-hour fields
+        const opens = parseTime(filled(o.openTime) ? o.openTime : o.opens);
+        let closes = parseTime(filled(o.closeTime) ? o.closeTime : o.closes);
+        let sunCloses = parseTime(filled(o.sundayCloseTime) ? o.sundayCloseTime : o.sundayCloses);
         if (o.temporarilyClosed) out[o.slug] = { closed: o.closedMessage || "Temporarily closed" };
         else if (o.open24h === true) out[o.slug] = "24/7";
-        else if (filled(o.opens) && filled(o.closes)) {
-            const day = [Number(o.opens), Number(o.closes)];
-            const sun = filled(o.sundayCloses) ? [Number(o.opens), Number(o.sundayCloses)] : day;
+        else if (opens !== null && closes !== null) {
+            if (closes <= opens) closes += 24; // closes after midnight
+            if (sunCloses !== null && sunCloses <= opens) sunCloses += 24;
+            const day = [opens, closes];
+            const sun = sunCloses !== null ? [opens, sunCloses] : day;
             out[o.slug] = { mon: day, tue: day, wed: day, thu: day, fri: day, sat: day, sun };
         }
     });
@@ -190,4 +208,5 @@ module.exports = {
     cleanCoverUps,
     filled,
     slugify,
+    parseTime,
 };

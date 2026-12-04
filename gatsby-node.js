@@ -23,7 +23,7 @@ const CONTENT_QUERY = `{
     slug, shortName, badge, tagline, intro, addressLines, mapUrl, directions, phone,
     googleRating, googleCount, open24h, opens, closes, sundayCloses,
     temporarilyClosed, closedMessage,
-    "storefront": storefront${IMG}, "photos": photos[]${IMG}
+    "storefront": storefront${IMG}, "photos": photos[]${IMG}, "interior": interior[]${IMG}
   },
   "artists": *[_type == "artist"]{
     _id, name, role, years, styles, about, instagram, studios, hidden, order,

@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
-import { resolvePhoto, sanityImage } from "../../utils/sanityImage";
+import { resolvePhoto, sanityImage, hotspotPosition } from "../../utils/sanityImage";
 import { Helmet } from "react-helmet";
 import { BsArrowRight, BsArrowUpRight, BsTelephone, BsWhatsapp } from "react-icons/bs";
 import { IoLocationOutline } from "react-icons/io5";
@@ -11,6 +11,7 @@ import FloatingSocial from "../FloatingSocial/FloatingSocial";
 import ArtistShowcase from "../ArtistShowcase/ArtistShowcase";
 import { useSiteContent } from "../../data/useSiteContent";
 import OpenStatus from "../OpenStatus";
+import Lightbox from "../Lightbox";
 import {
     BRAND,
     PHONE,
@@ -46,6 +47,56 @@ const SectionHead = ({ eyebrow, title }) => (
         <span className="rule" />
     </header>
 );
+
+// "Inside the studio" – interior photos uploaded in Sanity Studio (Studios →
+// Photos → Inside the studio). Hidden until there are some.
+const Interior = ({ loc }) => {
+    const [open, setOpen] = useState(-1);
+    const photos = (loc.interior || [])
+        .filter((p) => p && p.asset)
+        .map((p, i) => ({
+            key: p.asset._id + i,
+            image: sanityImage(p, { width: i === 0 ? 1200 : 700, aspectRatio: i === 0 ? 4 / 3 : 1 }),
+            full: sanityImage(p, { width: 1600 }),
+            position: hotspotPosition(p),
+            caption: p.alt || "",
+            alt: `${p.alt || "Inside the studio"} – ${loc.name}`,
+        }));
+    if (!photos.length) return null;
+    return (
+        <section className="locInterior">
+            <SectionHead eyebrow="Inside the studio" title="Step Inside" />
+            <p className="lede narrow">
+                Clean, calm and air-conditioned – take a look around our{" "}
+                {loc.shortName} studio before you visit.
+            </p>
+            <ul className={`interiorGrid count${Math.min(photos.length, 5)}`}>
+                {photos.map((p, i) => (
+                    <li key={p.key}>
+                        <button
+                            type="button"
+                            className="frame"
+                            onClick={() => setOpen(i)}
+                            aria-label={`Open photo ${i + 1} full screen${p.caption ? `: ${p.caption}` : ""}`}
+                        >
+                            <GatsbyImage image={p.image} alt={p.alt} objectPosition={p.position} className="intImg" />
+                            {p.caption && <span className="intCaption">{p.caption}</span>}
+                        </button>
+                    </li>
+                ))}
+            </ul>
+            {open > -1 && (
+                <Lightbox
+                    items={photos.map((p) => ({ image: p.full, alt: p.alt, caption: p.caption }))}
+                    index={open}
+                    onIndex={setOpen}
+                    onClose={() => setOpen(-1)}
+                    label={`${loc.shortName} studio`}
+                />
+            )}
+        </section>
+    );
+};
 
 const LocationPage = ({ slug }) => {
     const { locations, hours, founder, years } = useSiteContent();
@@ -288,6 +339,9 @@ const LocationPage = ({ slug }) => {
                         </div>
                     </aside>
                 </section>
+
+                {/* Inside the studio (from Sanity, hidden when empty) */}
+                <Interior loc={loc} />
 
                 {/* Work */}
                 {work.length > 1 && (

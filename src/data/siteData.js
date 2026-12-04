@@ -5,21 +5,17 @@
 // filled in there overrides the defaults below (see sanity-schemas/README.md).
 
 // ---------------------------------------------------------------------------
-// Opening hours (Indian time). From each studio's Google listing, Dec 2026.
-// "24/7" = open 24 hours. Otherwise [open, close] in 24h hours per weekday.
+// Opening hours (Indian time) – defaults; the client edits them in Sanity
+// Studio (Studios → Opening hours). "24/7" = open 24 hours. Otherwise
+// [open, close] in 24h hours per weekday (10.5 = 10:30).
 // ---------------------------------------------------------------------------
+// Every studio: 10:30 am – 11:20 pm, every day (client, Dec 2026)
+const DAILY = [10.5, 23 + 20 / 60];
+const EVERY_DAY = { mon: DAILY, tue: DAILY, wed: DAILY, thu: DAILY, fri: DAILY, sat: DAILY, sun: DAILY };
 const HOURS = {
-    palolem: "24/7",
-    "palolem-agonda": "24/7",
-    "agonda-beach": {
-        mon: [10, 23],
-        tue: [10, 23],
-        wed: [10, 23],
-        thu: [10, 23],
-        fri: [10, 23],
-        sat: [10, 23],
-        sun: [10, 21],
-    },
+    palolem: EVERY_DAY,
+    "palolem-agonda": EVERY_DAY,
+    "agonda-beach": EVERY_DAY,
 };
 
 // ---------------------------------------------------------------------------
