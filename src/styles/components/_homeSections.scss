@@ -76,6 +76,9 @@
 // ---------- Tattoo portfolio by style ----------
 .stylesPortfolio {
     @include section-pad;
+    overflow: hidden;
+    // a soft spotlight behind the centre poster
+    background: radial-gradient(ellipse 60% 55% at 50% 52%, $white 0%, rgba(255, 253, 249, 0) 70%), $paper;
     .inner {
         @include wrap;
     }
@@ -85,58 +88,177 @@
             align-items: flex-start;
         }
     }
-    .tiles {
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 18px;
-        @media (max-width: 1000px) {
-            grid-template-columns: repeat(3, 1fr);
+
+    // ---- the slider: posters keep their own shape, never cropped ----
+    // sized to the screen height so the whole section fits on a laptop
+    --poster-h: clamp(300px, min(34vw, 50vh), 460px);
+    @media (min-width: 769px) {
+        padding-top: 96px;
+        padding-bottom: 88px;
+    }
+    @media (max-width: 600px) {
+        --poster-h: min(112vw, 62vh, 460px);
+    }
+    .posterSwiper {
+        margin-top: -8px;
+        padding: 20px 0 24px;
+        overflow: visible;
+        .swiper-wrapper {
+            align-items: center;
         }
+        .swiper-slide {
+            width: auto;
+            transform: scale(0.84);
+            opacity: 0.4;
+            filter: saturate(0.6);
+            transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.7s ease, filter 0.7s ease;
+            @media (max-width: 600px) {
+                transform: scale(0.88);
+            }
+        }
+        .swiper-slide-active {
+            transform: scale(1);
+            opacity: 1;
+            filter: none;
+            .poster {
+                box-shadow: 0 40px 70px -40px rgba(27, 27, 27, 0.55);
+            }
+        }
+        // before the slider starts in the browser: same row, no jump
+        &:not(.swiper-initialized) .swiper-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+    }
+    .poster {
+        position: relative;
+        background: $white;
+        border: 1px solid $hair;
+        padding: 10px;
+        box-shadow: 0 22px 44px -34px rgba(27, 27, 27, 0.45);
+        transition: box-shadow 0.7s ease;
         @media (max-width: 600px) {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            padding: 6px;
         }
     }
-    .tile {
-        display: block;
-        color: $ink;
-    }
-    .tileFrame {
-        @include paper-card;
-        padding: 8px;
-        &::before,
-        &::after {
-            display: none;
-        }
-        .tileImg {
-            aspect-ratio: 3 / 4;
+    .posterImg {
+        height: var(--poster-h);
+        .gatsby-image-wrapper {
             width: 100%;
-        }
-        // posters have text on the left: zoom towards the tattoo
-        img {
-            transform: scale(1.7);
-            transform-origin: 94% 52%;
-            transition: transform 0.8s ease;
+            height: 100%;
         }
     }
-    .tile:hover .tileFrame img {
-        transform: scale(1.82);
+    // the centre poster opens its style page; side posters just slide in
+    .posterLink {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
     }
-    .tileLabel {
+    .swiper-slide-active .posterLink {
+        pointer-events: auto;
+    }
+
+    // ---- caption under the centre poster ----
+    .posterCaption {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 24px;
+        max-width: 760px;
+        text-align: center;
+        @media (max-width: 600px) {
+            gap: 10px;
+            .arrowBtn {
+                width: 44px;
+                height: 44px;
+                font-size: 17px;
+            }
+        }
+    }
+    .captionText {
+        animation: posterCaptionIn 0.6s ease both;
+        .counter {
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            color: $muted;
+            span {
+                font-family: $serif;
+                font-style: italic;
+                font-size: 18px;
+                letter-spacing: 0;
+                color: $ink;
+            }
+        }
+        h3 {
+            margin: 2px 0 6px;
+            font-family: $serif;
+            font-weight: 400;
+            font-size: clamp(24px, 2.4vw, 32px);
+            line-height: 1.15;
+        }
+        .blurb {
+            max-width: 52ch;
+            margin: 0 auto 10px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: $ink-soft;
+            @media (max-width: 600px), (max-height: 760px) {
+                display: none;
+            }
+        }
+    }
+    .posterDots {
         display: flex;
-        align-items: baseline;
-        gap: 8px;
-        margin-top: 14px;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.18em;
-        line-height: 1.5;
-        text-transform: uppercase;
-        .num {
-            font-size: 15px;
-            letter-spacing: 0;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+        .dot {
+            position: relative;
+            width: 28px;
+            height: 20px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            transition: width 0.3s ease;
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 9px;
+                height: 2px;
+                background: $ink;
+                opacity: 0.2;
+                transition: opacity 0.3s ease;
+            }
+            &.on {
+                width: 48px;
+                &::before {
+                    opacity: 0.85;
+                }
+            }
         }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .posterSwiper .swiper-slide,
+        .captionText {
+            transition: none;
+            animation: none;
+        }
+    }
+}
+
+@keyframes posterCaptionIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 

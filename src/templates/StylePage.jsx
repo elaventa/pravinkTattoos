@@ -37,9 +37,10 @@ const StylePage = ({ pageContext }) => {
         }
     `);
     const byName = Object.fromEntries(data.allFile.nodes.map((n) => [n.base, n]));
-    // Uploaded in the Studio (Tattoo styles → Photos), else built-in files
+    // Uploaded in the Studio (Tattoo styles → Photos), else built-in files.
+    // Shown whole in their own shape: the posters carry text, so no cropping.
     const photos = style.images
-        .map((item) => resolvePhoto(item, byName, { width: 900, aspectRatio: 4 / 5 }))
+        .map((item) => resolvePhoto(item, byName, { width: 900 }))
         .filter(Boolean)
         .map((p) => ({ ...p, alt: `${style.title} by ${BRAND} in Goa${p.alt ? " – " + p.alt : ""}` }));
 
@@ -98,7 +99,7 @@ const StylePage = ({ pageContext }) => {
                 </header>
 
                 <section className="spWork">
-                    <ul className="spGrid">
+                    <ul className={`spGrid n${Math.min(photos.length, 5)}`}>
                         {photos.map((p, i) => (
                             <li key={i}>
                                 <button
@@ -107,7 +108,7 @@ const StylePage = ({ pageContext }) => {
                                     onClick={() => setLightbox(i)}
                                     aria-label={`Open photo ${i + 1} full screen`}
                                 >
-                                    <GatsbyImage image={p.image} alt={p.alt} className="spImg" objectPosition={p.position} />
+                                    <GatsbyImage image={p.image} alt={p.alt} className="spImg" objectFit="contain" />
                                 </button>
                             </li>
                         ))}
